@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoWatch</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #0f1115; color: #f3f4f6; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 20px; background: #161922; border-bottom: 1px solid #262b38;
+      flex-wrap: wrap; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { height: 42px; width: auto; border-radius: 8px; }
+    .brand h1 { margin: 0; font-size: 1.25rem; letter-spacing: 0.5px; }
+    .tabs { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    button {
+      background: #2563eb; color: #fff; border: none; padding: 9px 14px;
+      border-radius: 8px; font-weight: 600; cursor: pointer;
+    }
+    button.secondary { background: #262b38; color: #e5e7eb; }
+    button.danger { background: #dc2626; }
+    main { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card {
+      background: #161922; border: 1px solid #262b38; border-radius: 14px;
+      padding: 18px; margin-bottom: 20px;
+    }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    input {
+      flex: 1; min-width: 220px; padding: 10px 12px; border-radius: 8px;
+      border: 1px solid #323848; background: #0f1115; color: #fff;
+    }
+    .player-wrap {
+      position: relative; width: 100%; aspect-ratio: 16 / 9;
+      background: #000; border-radius: 12px; overflow: hidden;
+    }
+    .player-wrap.short-mode {
+      max-width: 380px; margin: 0 auto; aspect-ratio: 9 / 16;
+    }
+    iframe, video { width: 100%; height: 100%; border: 0; display: block; }
+    .hidden { display: none !important; }
+    .hint { color: #9ca3af; font-size: 0.9rem; margin-top: 8px; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75);
+      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-box {
+      background: #161922; border: 1px solid #262b38; border-radius: 14px;
+      padding: 22px; width: 100%; max-width: 400px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="image_b32420.jpg" alt="GoWatch Logo" />
+      <h1>GoWatch</h1>
+    </div>
+    <div class="tabs">
+      <button id="watchTabBtn" onclick="switchTab('watch')">Watch Videos & Shorts</button>
+      <button id="createTabBtn" class="secondary" onclick="switchTab('create')">Create Video / Short</button>
+      <button id="authBtn" class="secondary" onclick="openAuthModal()">Sign In</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- WATCH SECTION -->
+    <section id="watchSection" class="card">
+      <h2>Watch YouTube Videos & Shorts (Audio Unmuted)</h2>
+      <div class="row">
+        <input id="ytUrlInput" type="text" placeholder="Paste any YouTube video or YouTube Shorts link..." />
+        <button onclick="loadYouTube()">Play with Sound</button>
+        <button class="secondary" onclick="toggleShortFrame()">Toggle 9:16 Short View</button>
+      </div>
+      <div id="playerWrap" class="player-wrap">
+        <iframe
+          id="ytFrame"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <p class="hint">Tip: Clicking "Play with Sound" loads the video with <code>mute=0</code> so audio starts unmuted.</p>
+    </section>
+
+    <!-- CREATE SECTION -->
+    <section id="createSection" class="card hidden">
+      <h2>Record Your Own Video or Short</h2>
+      <div class="row">
+        <button id="startCamBtn" onclick="startCamera()">1. Turn On Camera & Mic</button>
+        <button id="recBtn" class="secondary" onclick="toggleRecording()" disabled>2. Start Recording</button>
+        <button class="secondary" onclick="togglePreviewAspect()">Toggle 9:16 Short Ratio</button>
+      </div>
+      <div id="recWrap" class="player-wrap">
+        <video id="livePreview" autoplay muted playsinline></video>
+      </div>
+      <div id="playbackBox" class="hidden" style="margin-top: 16px;">
+        <h3>Your Recorded Video / Short (Unmuted Playback)</h3>
+        <video id="recordedPlayback" controls playsinline></video>
+        <div class="row" style="margin-top: 10px;">
+          <a id="downloadLink" download="gowatch-video.webm">
+            <button type="button">Download Video</button>
+          </a>
+        </div>
+      </div>
+      <p class="hint">Note: Live camera preview is muted only while recording to prevent microphone feedback; your finished recording plays back with full audio.</p>
+    </section>
+  </main>
+
+  <!-- EMAIL-ONLY SIGN-IN MODAL -->
+  <div id="authModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3 style="margin-top: 0;">Sign in to GoWatch</h3>
+      <form onsubmit="handleEmailSignIn(event)">
+        <div class="row">
+          <input id="emailInput" type="email" placeholder="Enter your email address..." required />
+        </div>
+        <div class="row" style="margin-bottom: 0;">
+          <button type="submit">Continue with Email</button>
+          <button type="button" class="secondary" onclick="closeAuthModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    let authFlowState = {
+      mode: 'signin',
+      pendingEmail: ''
+    };
+
+    function openAuthModal() {
+      document.getElementById('authModal').classList.remove('hidden');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.add('hidden');
+    }
+
+    function handleEmailSignIn(e) {
+      e.preventDefault();
+      const email = document.getElementById('emailInput').value.trim();
+      if (!email) return;
+      authFlowState.pendingEmail = email;
+      const displayName = email.split('@')[0];
+      document.getElementById('authBtn').textContent = displayName;
+      closeAuthModal();
+    }
+
+    function switchTab(tab) {
+      const isWatch = tab === 'watch';
+      document.getElementById('watchSection').classList.toggle('hidden', !isWatch);
+      document.getElementById('createSection').classList.toggle('hidden', isWatch);
+      document.getElementById('watchTabBtn').className = isWatch ? '' : 'secondary';
+      document.getElementById('createTabBtn').className = isWatch ? 'secondary' : '';
+    }
+
+    function extractVideoId(input) {
+      const clean = input.trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(clean)) return { id: clean, isShort: false };
+      try {
+        const url = new URL(clean);
+        if (url.pathname.startsWith('/shorts/')) {
+          return { id: url.pathname.split('/shorts/')[1].split('/')[0], isShort: true };
+        }
+        if (url.hostname.includes('youtu.be')) {
+          return { id: url.pathname.slice(1).split('/')[0], isShort: false };
+        }
+        if (url.searchParams.get('v')) {
+          return { id: url.searchParams.get('v'), isShort: false };
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function loadYouTube() {
+      const raw = document.getElementById('ytUrlInput').value;
+      const parsed = extractVideoId(raw);
+      if (!parsed || !parsed.id) {
+        alert('Please paste a valid YouTube video or YouTube Shorts link.');
+        return;
+      }
+      const wrap = document.getElementById('playerWrap');
+      wrap.classList.toggle('short-mode', parsed.isShort);
+      const frame = document.getElementById('ytFrame');
+      frame.src = `https://www.youtube.com/embed/${parsed.id}?autoplay=1&mute=0&playsinline=1&rel=0`;
+    }
+
+    function toggleShortFrame() {
+      document.getElementById('playerWrap').classList.toggle('short-mode');
+    }
+
+    function togglePreviewAspect() {
+      document.getElementById('recWrap').classList.toggle('short-mode');
+    }
+
+    let mediaStream = null;
+    let mediaRecorder = null;
+    let recordedChunks = [];
+
+    async function startCamera() {
+      try {
+        mediaStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+        document.getElementById('livePreview').srcObject = mediaStream;
+        document.getElementById('recBtn').disabled = false;
+      } catch (err) {
+        alert('Could not access camera/microphone. Make sure the site is opened over HTTPS and permissions are allowed.');
+      }
+    }
+
+    function toggleRecording() {
+      const btn = document.getElementById('recBtn');
+      if (!mediaRecorder || mediaRecorder.state === 'inactive') {
+        recordedChunks = [];
+        mediaRecorder = new MediaRecorder(mediaStream);
+        mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) recordedChunks.push(e.data); };
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(recordedChunks, { type: 'video/webm' });
+          const url = URL.createObjectURL(blob);
+          const playback = document.getElementById('recordedPlayback');
+          playback.src = url;
+          playback.muted = false;
+          document.getElementById('downloadLink').href = url;
+          document.getElementById('playbackBox').classList.remove('hidden');
+        };
+        mediaRecorder.start();
+        btn.textContent = 'Stop Recording';
+        btn.className = 'danger';
+      } else {
+        mediaRecorder.stop();
+        btn.textContent = '2. Start Recording';
+        btn.className = 'secondary';
+      }
+    }
+  </script>
+</body>
+</html>
