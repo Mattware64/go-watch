@@ -47,13 +47,22 @@
     }
     .paste-bar input { border-radius: 8px; min-width: 220px; }
     .nav-group { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    button {
+    button, .btn-link {
       background: var(--orange); color: #fff; border: none; padding: 8px 14px;
-      border-radius: 8px; font-weight: 600; cursor: pointer;
+      border-radius: 8px; font-weight: 600; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 4px; font-size: 0.9rem;
     }
     button.green { background: var(--green); color: #052e16; }
-    button.secondary { background: var(--border); color: var(--text); }
+    button.secondary, .btn-link.secondary { background: var(--border); color: var(--text); }
     button.danger { background: #dc2626; color: #fff; }
+    button.delete-btn {
+      padding: 5px 10px; font-size: 0.78rem; border-radius: 6px;
+      background: rgba(220, 38, 38, 0.16); color: #fca5a5;
+      border: 1px solid rgba(220, 38, 38, 0.45);
+    }
+    button.delete-btn:hover {
+      background: #dc2626; color: #fff;
+    }
     main { max-width: 1040px; margin: 20px auto; padding: 0 16px; }
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
@@ -74,10 +83,10 @@
     }
     .video-card {
       background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
-      overflow: hidden; cursor: pointer; transition: transform 0.15s;
+      overflow: hidden; transition: transform 0.15s; display: flex; flex-direction: column;
     }
     .video-card:hover { transform: translateY(-2px); border-color: var(--orange); }
-    .thumb-wrap { position: relative; aspect-ratio: 16 / 9; background: #000; }
+    .thumb-wrap { position: relative; aspect-ratio: 16 / 9; background: #000; cursor: pointer; }
     .thumb-wrap.short { aspect-ratio: 9 / 14; }
     .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; }
     .badge {
@@ -85,9 +94,15 @@
       color: #fff; font-size: 0.72rem; font-weight: 700; padding: 3px 7px; border-radius: 6px;
     }
     .badge.short { background: var(--orange); }
-    .video-info { padding: 10px 12px; }
-    .video-title { font-weight: 700; font-size: 0.95rem; margin: 0 0 4px; }
+    .video-info {
+      padding: 10px 12px; display: flex; flex-direction: column;
+      justify-content: space-between; flex: 1; gap: 10px;
+    }
+    .video-title { font-weight: 700; font-size: 0.95rem; margin: 0 0 4px; cursor: pointer; }
     .video-meta { font-size: 0.8rem; color: var(--muted); }
+    .card-footer {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
     .hidden { display: none !important; }
     .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     .modal-backdrop {
@@ -107,12 +122,12 @@
 <body>
   <header>
     <div class="brand" onclick="switchTab('browse')">
-      <img src="image_b32420.jpg" alt="GoWatch Logo" />
+      <img src="gw logo.jpeg" alt="GoWatch Logo" />
       <div class="brand-title"><span class="go">GO-</span><span class="watch">WATCH</span></div>
     </div>
 
     <form class="search-bar" onsubmit="handleSearch(event)">
-      <input id="searchInput" type="text" placeholder="Search feed..." oninput="filterFeed()" />
+      <input id="searchInput" type="text" placeholder="Search all videos & Shorts..." oninput="filterFeed()" />
       <button type="submit" class="secondary">Search</button>
     </form>
 
@@ -134,11 +149,12 @@
       </form>
     </section>
 
-    <!-- ACTIVE PLAYER (OPENS WHEN YOU PASTE OR CLICK ANY VIDEO OR SHORT) -->
+    <!-- ACTIVE PLAYER -->
     <section id="playerSection" class="card hidden">
       <div class="row" style="justify-content: space-between; margin-bottom: 12px;">
         <strong id="nowPlayingTitle">Now Playing</strong>
         <div class="row">
+          <a id="externalYtBtn" class="btn-link secondary" target="_blank" rel="noopener">Watch on YouTube ↗</a>
           <button class="secondary" onclick="togglePlayerRatio()">Toggle 16:9 / 9:16</button>
           <button class="secondary" onclick="closePlayer()">Close Player</button>
         </div>
@@ -165,9 +181,7 @@
       <div id="youtubeSearchBanner" class="card hidden" style="margin-bottom: 16px;">
         <div class="row" style="justify-content: space-between;">
           <span id="ytSearchLabel">Search YouTube for more results:</span>
-          <a id="ytSearchLink" target="_blank" rel="noopener">
-            <button type="button">Find on YouTube ↗</button>
-          </a>
+          <a id="ytSearchLink" class="btn-link" target="_blank" rel="noopener">Find on YouTube ↗</a>
         </div>
       </div>
 
@@ -209,243 +223,12 @@
 
   <script>
     const catalog = [
-      { id: 'jfKfPfyJRdk', title: 'lofi hip hop radio - beats to relax/study to', channel: 'Lofi Girl', type: 'video' },
-      { id: 'LXb3EKWsInQ', title: 'COSTA RICA IN 4K 60fps HDR (Ultra HD)', channel: 'Jacob + Katie Schwarz', type: 'video' },
-      { id: 'aqz-KE-bpKQ', title: 'Big Buck Bunny 60fps 4K - Blender Open Movie', channel: 'Blender', type: 'video' },
-      { id: 'tO01J-M3g0U', title: '4K African Wildlife — Nature & Animals', channel: 'Scenic Relaxation', type: 'video' },
-      { id: 'fJ9rUzIMcZQ', title: 'Queen – Bohemian Rhapsody (Official Video)', channel: 'Queen Official', type: 'video' },
-      { id: 'jNQXAC9IVRw', title: 'Me at the zoo (First YouTube Video)', channel: 'jawed', type: 'short' },
-      { id: '9bZkp7q19f0', title: 'PSY - GANGNAM STYLE (Official)', channel: 'officialpsy', type: 'video' },
-      { id: 'OPf0YbXqDm0', title: 'Mark Ronson - Uptown Funk ft. Bruno Mars', channel: 'Mark Ronson', type: 'video' }
-    ];
-
-    let currentCategory = 'all';
-    const themes = ['', 'theme-light', 'theme-purple'];
-    let themeIndex = 0;
-
-    function cycleTheme() {
-      themeIndex = (themeIndex + 1) % themes.length;
-      document.body.className = themes[themeIndex];
-    }
-
-    function openAuthModal() { document.getElementById('authModal').classList.remove('hidden'); }
-    function closeAuthModal() { document.getElementById('authModal').classList.add('hidden'); }
-
-    function handleEmailSignIn(e) {
-      e.preventDefault();
-      const email = document.getElementById('emailInput').value.trim();
-      if (!email) return;
-      document.getElementById('authBtn').textContent = email.split('@')[0];
-      closeAuthModal();
-    }
-
-    function switchTab(tab) {
-      const isBrowse = tab === 'browse';
-      document.getElementById('browseSection').classList.toggle('hidden', !isBrowse);
-      document.getElementById('pasteSection').classList.toggle('hidden', !isBrowse);
-      document.getElementById('createSection').classList.toggle('hidden', isBrowse);
-      document.getElementById('browseTabBtn').className = isBrowse ? '' : 'secondary';
-      document.getElementById('createTabBtn').className = isBrowse ? 'green' : '';
-    }
-
-    function extractVideoId(input) {
-      const clean = input.trim();
-      if (/^[a-zA-Z0-9_-]{11}$/.test(clean)) return { id: clean, isShort: false };
-      try {
-        const url = new URL(clean);
-        if (url.pathname.startsWith('/shorts/')) {
-          return { id: url.pathname.split('/shorts/')[1].split('/')[0], isShort: true };
-        }
-        if (url.hostname.includes('youtu.be')) {
-          return { id: url.pathname.slice(1).split('/')[0], isShort: false };
-        }
-        if (url.searchParams.get('v')) {
-          return { id: url.searchParams.get('v'), isShort: false };
-        }
-      } catch (e) {}
-      return null;
-    }
-
-    function playPastedLink(e, forceShort = false) {
-      if (e) e.preventDefault();
-      const raw = document.getElementById('pasteUrlInput').value;
-      const parsed = extractVideoId(raw);
-      if (!parsed || !parsed.id) {
-        alert('Please paste a valid YouTube video or YouTube Shorts link.');
-        return;
-      }
-      const isShort = forceShort || parsed.isShort;
-      const item = {
-        id: parsed.id,
-        title: isShort ? `Pasted YouTube Short (${parsed.id})` : `Pasted YouTube Video (${parsed.id})`,
-        channel: 'YouTube',
-        type: isShort ? 'short' : 'video',
-        isShort: isShort
-      };
-      // Also save pasted link to the top of your feed if it's not already there
-      if (!catalog.some(x => x.id === item.id)) {
-        catalog.unshift(item);
-        filterFeed();
-      }
-      document.getElementById('pasteUrlInput').value = '';
-      playItem(item);
-    }
-
-    function togglePlayerRatio() {
-      document.getElementById('playerWrap').classList.toggle('short-mode');
-    }
-
-    function setCategory(cat) {
-      currentCategory = cat;
-      document.getElementById('pillAll').className = cat === 'all' ? '' : 'secondary';
-      document.getElementById('pillVideos').className = cat === 'video' ? '' : 'secondary';
-      document.getElementById('pillShorts').className = cat === 'short' ? '' : 'secondary';
-      document.getElementById('pillMine').className = cat === 'mine' ? '' : 'secondary';
-      filterFeed();
-    }
-
-    function handleSearch(e) {
-      e.preventDefault();
-      filterFeed();
-    }
-
-    function filterFeed() {
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const banner = document.getElementById('youtubeSearchBanner');
-      if (q) {
-        banner.classList.remove('hidden');
-        document.getElementById('ytSearchLabel').textContent = `Want more videos for "${q}"?`;
-        document.getElementById('ytSearchLink').href = `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
-      } else {
-        banner.classList.add('hidden');
-      }
-
-      const filtered = catalog.filter(item => {
-        const matchesCat = currentCategory === 'all' || item.type === currentCategory;
-        const matchesQuery = !q || item.title.toLowerCase().includes(q) || item.channel.toLowerCase().includes(q);
-        return matchesCat && matchesQuery;
-      });
-      renderGrid(filtered);
-    }
-
-    function renderGrid(items) {
-      const grid = document.getElementById('videoGrid');
-      grid.innerHTML = '';
-      if (items.length === 0) {
-        grid.innerHTML = '<p style="color: var(--muted);">No matching videos in this tab yet. Paste a link above or record your own!</p>';
-        return;
-      }
-      items.forEach(item => {
-        const card = document.createElement('div');
-        card.className = 'video-card';
-        card.onclick = () => playItem(item);
-        const thumbSrc = item.thumbUrl || `https://i.ytimg.com/vi/${item.id}/hqdefault.jpg`;
-        const isShort = item.type === 'short' || item.isShort;
-        card.innerHTML = `
-          <div class="thumb-wrap ${isShort ? 'short' : ''}">
-            <img src="${thumbSrc}" alt="${item.title}" />
-            <span class="badge ${isShort ? 'short' : ''}">${item.type === 'mine' ? 'MY RECORDING' : (isShort ? 'SHORT' : 'VIDEO')}</span>
-          </div>
-          <div class="video-info">
-            <div class="video-title">${item.title}</div>
-            <div class="video-meta">${item.channel}</div>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function playItem(item) {
-      switchTab('browse');
-      const section = document.getElementById('playerSection');
-      const wrap = document.getElementById('playerWrap');
-      const ytFrame = document.getElementById('ytFrame');
-      const localVid = document.getElementById('localVideoPlayer');
-      const isShort = item.type === 'short' || item.isShort;
-
-      section.classList.remove('hidden');
-      wrap.classList.toggle('short-mode', !!isShort);
-      document.getElementById('nowPlayingTitle').textContent = item.title;
-
-      if (item.localUrl) {
-        ytFrame.classList.add('hidden');
-        ytFrame.src = '';
-        localVid.classList.remove('hidden');
-        localVid.src = item.localUrl;
-        localVid.muted = false;
-        localVid.play();
-      } else {
-        localVid.pause();
-        localVid.classList.add('hidden');
-        ytFrame.classList.remove('hidden');
-        ytFrame.src = `https://www.youtube.com/embed/${item.id}?autoplay=1&mute=0&playsinline=1&rel=0`;
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function closePlayer() {
-      document.getElementById('ytFrame').src = '';
-      const localVid = document.getElementById('localVideoPlayer');
-      localVid.pause();
-      localVid.src = '';
-      document.getElementById('playerSection').classList.add('hidden');
-    }
-
-    // Camera & Microphone Recorder
-    let mediaStream = null;
-    let mediaRecorder = null;
-    let recordedChunks = [];
-    let isRecordShort = false;
-
-    function togglePreviewAspect() {
-      isRecordShort = !isRecordShort;
-      document.getElementById('recWrap').classList.toggle('short-mode', isRecordShort);
-    }
-
-    async function startCamera() {
-      try {
-        mediaStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-        document.getElementById('livePreview').srcObject = mediaStream;
-        document.getElementById('recBtn').disabled = false;
-      } catch (err) {
-        alert('Could not access camera/mic. Make sure you are on https:// and allow permissions.');
-      }
-    }
-
-    function toggleRecording() {
-      const btn = document.getElementById('recBtn');
-      if (!mediaRecorder || mediaRecorder.state === 'inactive') {
-        recordedChunks = [];
-        mediaRecorder = new MediaRecorder(mediaStream);
-        mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) recordedChunks.push(e.data); };
-        mediaRecorder.onstop = () => {
-          const blob = new Blob(recordedChunks, { type: 'video/webm' });
-          const url = URL.createObjectURL(blob);
-          const count = catalog.filter(x => x.type === 'mine').length + 1;
-          const newEntry = {
-            id: 'local-' + Date.now(),
-            title: `My GoWatch ${isRecordShort ? 'Short' : 'Video'} #${count}`,
-            channel: 'You',
-            type: 'mine',
-            isShort: isRecordShort,
-            localUrl: url,
-            thumbUrl: 'image_b32420.jpg'
-          };
-          catalog.unshift(newEntry);
-          setCategory('mine');
-          playItem(newEntry);
-        };
-        mediaRecorder.start();
-        btn.textContent = 'Stop Recording';
-        btn.className = 'danger';
-      } else {
-        mediaRecorder.stop();
-        btn.textContent = '2. Start Recording';
-        btn.className = 'secondary';
-      }
-    }
-
-    renderGrid(catalog);
-  </script>
-</body>
-</html>
+      { id: 'jfKfPfyJRdk', title: 'lofi hip hop radio - beats to relax/study to', channel: 'Music · Lofi Girl', type: 'video' },
+      { id: 'LXb3EKWsInQ', title: 'COSTA RICA IN 4K 60fps HDR (Ultra HD)', channel: 'Travel & Nature · 4K', type: 'video' },
+      { id: 'aqz-KE-bpKQ', title: 'Big Buck Bunny 60fps 4K - Blender Open Movie', channel: 'Animation · Blender', type: 'video' },
+      { id: 'tO01J-M3g0U', title: '4K African Wildlife — Nature & Animals', channel: 'Wildlife · Nature', type: 'video' },
+      { id: 'fJ9rUzIMcZQ', title: 'Queen – Bohemian Rhapsody (Official Video)', channel: 'Classic Rock · Queen', type: 'video' },
+      { id: '9bZkp7q19f0', title: 'PSY - GANGNAM STYLE (Official)', channel: 'Pop Music · PSY', type: 'video' },
+      { id: 'OPf0YbXqDm0', title: 'Mark Ronson - Uptown Funk ft. Bruno Mars', channel: 'Dance & Funk · Music', type: 'video' },
+      { id: 'kJQP7kiw5Fk', title: 'Luis Fonsi - Despacito ft. Daddy Yankee', channel: 'Latin Pop · Music', type: 'video' },
+      { id: 'C0DP6ze97A0', title: 'Sample Testing Video
