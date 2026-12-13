@@ -36,10 +36,7 @@
       flex-wrap: wrap; gap: 12px; position: sticky; top: 0; z-index: 20;
     }
     .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-    .brand img { height: 40px; width: auto; border-radius: 8px; }
-    .brand-title { font-size: 1.3rem; font-weight: 800; letter-spacing: 0.5px; }
-    .brand-title .go { color: var(--orange); }
-    .brand-title .watch { color: var(--green); }
+    .brand img { height: 44px; width: auto; border-radius: 8px; }
     .search-bar { display: flex; flex: 1; max-width: 460px; gap: 8px; }
     .search-bar input, .paste-bar input {
       flex: 1; padding: 9px 14px; border-radius: 999px;
@@ -123,7 +120,6 @@
   <header>
     <div class="brand" onclick="switchTab('browse')">
       <img src="gw logo.jpeg" alt="GoWatch Logo" />
-      <div class="brand-title"><span class="go">GO-</span><span class="watch">WATCH</span></div>
     </div>
 
     <form class="search-bar" onsubmit="handleSearch(event)">
@@ -231,4 +227,74 @@
       { id: '9bZkp7q19f0', title: 'PSY - GANGNAM STYLE (Official)', channel: 'Pop Music · PSY', type: 'video' },
       { id: 'OPf0YbXqDm0', title: 'Mark Ronson - Uptown Funk ft. Bruno Mars', channel: 'Dance & Funk · Music', type: 'video' },
       { id: 'kJQP7kiw5Fk', title: 'Luis Fonsi - Despacito ft. Daddy Yankee', channel: 'Latin Pop · Music', type: 'video' },
-      { id: 'C0DP6ze97A0', title: 'Sample Testing Video
+      { id: 'C0DP6ze97A0', title: 'Sample Testing Video — Tech & Media', channel: 'Tech & Demos', type: 'video' },
+      { id: 'M7lc1UVf-VE', title: 'YouTube Developers Live — Tech & Coding', channel: 'Tech & Web', type: 'video' },
+      { id: 'jNQXAC9IVRw', title: 'Me at the zoo (First YouTube Video)', channel: 'History · Shorts', type: 'short' },
+      { id: '2Vv-BfVoq4g', title: 'Ed Sheeran - Perfect (Official Music Video)', channel: 'Acoustic & Pop · Music', type: 'video' }
+    ];
+
+    let currentCategory = 'all';
+    let activePlayingId = null;
+    const themes = ['', 'theme-light', 'theme-purple'];
+    let themeIndex = 0;
+
+    function cycleTheme() {
+      themeIndex = (themeIndex + 1) % themes.length;
+      document.body.className = themes[themeIndex];
+    }
+
+    function openAuthModal() { document.getElementById('authModal').classList.remove('hidden'); }
+    function closeAuthModal() { document.getElementById('authModal').classList.add('hidden'); }
+
+    function handleEmailSignIn(e) {
+      e.preventDefault();
+      const email = document.getElementById('emailInput').value.trim();
+      if (!email) return;
+      document.getElementById('authBtn').textContent = email.split('@')[0];
+      closeAuthModal();
+    }
+
+    function switchTab(tab) {
+      const isBrowse = tab === 'browse';
+      document.getElementById('browseSection').classList.toggle('hidden', !isBrowse);
+      document.getElementById('pasteSection').classList.toggle('hidden', !isBrowse);
+      document.getElementById('createSection').classList.toggle('hidden', isBrowse);
+      document.getElementById('browseTabBtn').className = isBrowse ? '' : 'secondary';
+      document.getElementById('createTabBtn').className = isBrowse ? 'green' : '';
+    }
+
+    function extractVideoId(input) {
+      const clean = input.trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(clean)) return { id: clean, isShort: false };
+      try {
+        const url = new URL(clean);
+        if (url.pathname.startsWith('/shorts/')) {
+          return { id: url.pathname.split('/shorts/')[1].split('/')[0], isShort: true };
+        }
+        if (url.hostname.includes('youtu.be')) {
+          return { id: url.pathname.slice(1).split('/')[0], isShort: false };
+        }
+        if (url.searchParams.get('v')) {
+          return { id: url.searchParams.get('v'), isShort: false };
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function playPastedLink(e, forceShort = false) {
+      if (e) e.preventDefault();
+      const raw = document.getElementById('pasteUrlInput').value;
+      const parsed = extractVideoId(raw);
+      if (!parsed || !parsed.id) {
+        alert('Please paste a valid YouTube video or YouTube Shorts link.');
+        return;
+      }
+      const isShort = forceShort || parsed.isShort;
+      const item = {
+        id: parsed.id,
+        title: isShort ? `Pasted YouTube Short (${parsed.id})` : `Pasted YouTube Video (${parsed.id})`,
+        channel: 'YouTube',
+        type: isShort ? 'short' : 'video',
+        isShort: isShort
+      };
+      if (!catalog.some(x => x.id ===
