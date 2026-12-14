@@ -4,527 +4,1040 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GoWatch — One place. All your videos.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            gwOrange: '#ff6b1a',
+            gwGreen: '#22c55e',
+            gwPurple: '#6d28d9',
+            gwPurpleBright: '#7c3aed',
+          },
+        },
+      },
+    };
+  </script>
   <style>
     :root {
-      --bg: #0f1115;
-      --surface: #161922;
-      --border: #262b38;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --orange: #f97316;
-      --green: #22c55e;
+      --gw-bg: #141418;
+      --gw-surface: #1e1e26;
+      --gw-surface-hover: #272733;
+      --gw-surface-elevated: #252530;
+      --gw-border: rgba(255, 255, 255, 0.09);
+      --gw-text: #f8fafc;
+      --gw-text-muted: #a1a1b5;
+      --gw-topbar-bg: #6d28d9;
+      --gw-topbar-text: #ffffff;
+      --gw-topbar-border: rgba(255, 255, 255, 0.14);
+      --gw-pill-bg: #23232d;
+      --gw-pill-text: #e2e8f0;
+      --gw-pill-active-bg: #7c3aed;
+      --gw-pill-active-text: #ffffff;
+      --gw-accent: #7c3aed;
+      --gw-accent-soft: rgba(124, 58, 237, 0.18);
     }
-    body.theme-light {
-      --bg: #f4f6f9;
-      --surface: #ffffff;
-      --border: #d1d5db;
-      --text: #111827;
-      --muted: #4b5563;
+
+    html[data-gw-theme="light"] {
+      --gw-bg: #ffffff;
+      --gw-surface: #f5f5f9;
+      --gw-surface-hover: #eaeaf2;
+      --gw-surface-elevated: #ffffff;
+      --gw-border: rgba(20, 20, 24, 0.1);
+      --gw-text: #141418;
+      --gw-text-muted: #525266;
+      --gw-topbar-bg: #6d28d9;
+      --gw-topbar-text: #ffffff;
+      --gw-topbar-border: rgba(255, 255, 255, 0.18);
+      --gw-pill-bg: #f1f0f7;
+      --gw-pill-text: #272733;
+      --gw-pill-active-bg: #6d28d9;
+      --gw-pill-active-text: #ffffff;
+      --gw-accent: #6d28d9;
+      --gw-accent-soft: rgba(109, 40, 217, 0.12);
     }
-    body.theme-purple {
-      --bg: #130b24;
-      --surface: #1e1238;
-      --border: #362261;
-      --text: #f5f3ff;
-      --muted: #c4b5fd;
+
+    html[data-gw-theme="purple"] {
+      --gw-bg: #3b1877;
+      --gw-surface: #4c1d95;
+      --gw-surface-hover: #5b21b6;
+      --gw-surface-elevated: #5320a3;
+      --gw-border: rgba(255, 255, 255, 0.16);
+      --gw-text: #ffffff;
+      --gw-text-muted: #ddd6fe;
+      --gw-topbar-bg: #18181f;
+      --gw-topbar-text: #ffffff;
+      --gw-topbar-border: rgba(255, 255, 255, 0.1);
+      --gw-pill-bg: #2a1057;
+      --gw-pill-text: #f3e8ff;
+      --gw-pill-active-bg: #ff6b1a;
+      --gw-pill-active-text: #ffffff;
+      --gw-accent: #a78bfa;
+      --gw-accent-soft: rgba(255, 255, 255, 0.14);
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); transition: background 0.2s, color 0.2s; }
-    header {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 20px; background: var(--surface); border-bottom: 1px solid var(--border);
-      flex-wrap: wrap; gap: 12px; position: sticky; top: 0; z-index: 20;
+
+    body {
+      background-color: var(--gw-bg);
+      color: var(--gw-text);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
     }
-    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-    .brand img { height: 44px; width: auto; border-radius: 8px; }
-    .search-bar { display: flex; flex: 1; max-width: 460px; gap: 8px; }
-    .search-bar input, .paste-bar input {
-      flex: 1; padding: 9px 14px; border-radius: 999px;
-      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+
+    .gw-topbar {
+      background-color: var(--gw-topbar-bg);
+      color: var(--gw-topbar-text);
+      border-bottom: 1px solid var(--gw-topbar-border);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
-    .paste-bar input { border-radius: 8px; min-width: 220px; }
-    .nav-group { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    button, .btn-link {
-      background: var(--orange); color: #fff; border: none; padding: 8px 14px;
-      border-radius: 8px; font-weight: 600; cursor: pointer; text-decoration: none;
-      display: inline-flex; align-items: center; gap: 4px; font-size: 0.9rem;
+
+    .gw-surface {
+      background-color: var(--gw-surface);
+      border: 1px solid var(--gw-border);
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
     }
-    button.green { background: var(--green); color: #052e16; }
-    button.secondary, .btn-link.secondary { background: var(--border); color: var(--text); }
-    button.danger { background: #dc2626; color: #fff; }
-    button.delete-btn {
-      padding: 5px 10px; font-size: 0.78rem; border-radius: 6px;
-      background: rgba(220, 38, 38, 0.16); color: #fca5a5;
-      border: 1px solid rgba(220, 38, 38, 0.45);
+
+    .gw-surface-hover:hover {
+      background-color: var(--gw-surface-hover);
     }
-    button.delete-btn:hover { background: #dc2626; color: #fff; }
-    main { max-width: 1040px; margin: 20px auto; padding: 0 16px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 18px; margin-bottom: 20px;
+
+    .gw-elevated {
+      background-color: var(--gw-surface-elevated);
+      border: 1px solid var(--gw-border);
     }
-    .player-wrap {
-      position: relative; width: 100%; aspect-ratio: 16 / 9;
-      background: #000; border-radius: 12px; overflow: hidden;
+
+    .gw-muted {
+      color: var(--gw-text-muted);
     }
-    .player-wrap.short-mode { max-width: 360px; margin: 0 auto; aspect-ratio: 9 / 16; }
-    iframe, video { width: 100%; height: 100%; border: 0; display: block; }
-    .filter-pills { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
-    .video-card {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
-      overflow: hidden; transition: transform 0.15s; display: flex; flex-direction: column;
+
+    .gw-video-title {
+      color: var(--gw-text);
     }
-    .video-card:hover { transform: translateY(-2px); border-color: var(--orange); }
-    .thumb-wrap { position: relative; aspect-ratio: 16 / 9; background: #000; cursor: pointer; }
-    .thumb-wrap.short { aspect-ratio: 9 / 14; }
-    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; }
-    .badge {
-      position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.8);
-      color: #fff; font-size: 0.72rem; font-weight: 700; padding: 3px 7px; border-radius: 6px;
+
+    html[data-gw-theme="purple"] .gw-video-title,
+    html[data-gw-theme="purple"] h1,
+    html[data-gw-theme="purple"] h2,
+    html[data-gw-theme="purple"] h3 {
+      color: #ffffff;
     }
-    .badge.short { background: var(--orange); }
-    .video-info {
-      padding: 10px 12px; display: flex; flex-direction: column;
-      justify-content: space-between; flex: 1; gap: 10px;
+
+    .gw-logo-hyphen {
+      display: inline-flex;
+      align-items: center;
+      width: 18px;
+      height: 5px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0 2px;
+      vertical-align: middle;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
     }
-    .video-title { font-weight: 700; font-size: 0.95rem; margin: 0 0 4px; cursor: pointer; }
-    .video-meta { font-size: 0.8rem; color: var(--muted); }
-    .card-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .hidden { display: none !important; }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.75);
-      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+
+    .gw-logo-hyphen span:first-child {
+      width: 50%;
+      height: 100%;
+      background-color: #ff6b1a;
     }
-    .modal-box {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 22px; width: 100%; max-width: 400px;
+
+    .gw-logo-hyphen span:last-child {
+      width: 50%;
+      height: 100%;
+      background-color: #22c55e;
     }
-    .modal-box input {
-      width: 100%; padding: 10px 12px; border-radius: 8px;
-      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+
+    .gw-logo-badge {
+      background-color: #ffffff;
+      border: 2px solid rgba(124, 58, 237, 0.55);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.24);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    html[data-gw-theme="light"] .gw-logo-badge {
+      border-color: rgba(109, 40, 217, 0.45);
+      box-shadow: 0 2px 10px rgba(109, 40, 217, 0.14);
+    }
+
+    html[data-gw-theme="purple"] .gw-logo-badge {
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .gw-logo-badge img {
+      display: block;
+      object-fit: contain;
+      max-width: none;
+    }
+
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.28); }
+      50% { transform: scaleY(1); }
+    }
+
+    .eq-bar {
+      width: 3px;
+      height: 14px;
+      border-radius: 999px;
+      background: currentColor;
+      transform-origin: bottom;
+      animation: eqBounce 0.9s infinite ease-in-out;
+    }
+
+    .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+
+    .paused-eq .eq-bar {
+      animation: none;
+      transform: scaleY(0.35);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(124, 58, 237, 0.35);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(124, 58, 237, 0.6);
     }
   </style>
 </head>
-<body>
-  <header>
-    <div id="brandLogo" class="brand">
-      <img src="gw logo.jpeg" alt="GoWatch Logo" />
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-gwPurpleBright selection:text-white">
+
+  <header class="gw-topbar sticky top-0 z-40 shadow-lg">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <button
+        id="brandLogoBtn"
+        type="button"
+        class="flex items-center gap-2.5 text-left rounded-2xl px-1.5 py-1 focus:outline-none focus:ring-2 focus:ring-white/60 hover:bg-white/10 transition group"
+        title="GoWatch — One place. All your videos."
+      >
+        <div class="flex flex-col">
+          <span class="gw-logo-badge inline-flex items-center rounded-full px-2.5 py-1 group-hover:scale-[1.02]">
+            <img
+              src="gw logo.jpeg"
+              alt="GO-WATCH logo"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+              class="h-6 sm:h-7 w-auto select-none"
+            />
+            <span class="hidden font-display font-bold text-lg sm:text-xl tracking-tight leading-none items-center select-none">
+              <span style="color: #ff6b1a;">GO</span>
+              <span class="gw-logo-hyphen" aria-hidden="true"><span></span><span></span></span>
+              <span style="color: #22c55e;">WATCH</span>
+            </span>
+          </span>
+          <span class="text-[10px] sm:text-[11px] font-medium tracking-wide text-white/90 leading-tight mt-1 pl-1">
+            One place. All your videos.
+          </span>
+        </div>
+      </button>
+
+      <div class="order-3 sm:order-2 w-full sm:w-auto sm:flex-1 max-w-xl relative">
+        <div class="relative flex items-center">
+          <svg class="w-4 h-4 text-white/75 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7" />
+            <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+          </svg>
+          <input
+            id="searchInput"
+            type="search"
+            autocomplete="off"
+            placeholder="Search videos, Shorts, creators, or music..."
+            class="w-full pl-10 pr-20 py-2 rounded-full bg-black/25 hover:bg-black/30 focus:bg-black/40 text-white placeholder-white/70 text-sm border border-white/20 focus:border-white/60 focus:outline-none transition"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            class="hidden absolute right-2.5 text-xs font-medium px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 text-white transition"
+          >
+            Clear
+          </button>
+        </div>
+
+        <div
+          id="searchDropdown"
+          class="hidden absolute left-0 right-0 mt-2 rounded-2xl gw-elevated shadow-2xl overflow-hidden z-50 max-h-96 overflow-y-auto"
+        ></div>
+      </div>
+
+      <div class="order-2 sm:order-3 flex items-center gap-1.5 sm:gap-2">
+        <div class="flex items-center bg-black/20 rounded-full p-1 border border-white/15" role="group" aria-label="Theme switcher">
+          <button type="button" data-theme-option="dark" class="theme-quick-btn px-2.5 py-1 rounded-full text-xs font-semibold transition">Dark</button>
+          <button type="button" data-theme-option="light" class="theme-quick-btn px-2.5 py-1 rounded-full text-xs font-semibold transition">Light</button>
+          <button type="button" data-theme-option="purple" class="theme-quick-btn px-2.5 py-1 rounded-full text-xs font-semibold transition">Purple</button>
+        </div>
+
+        <button
+          id="openNotificationsBtn"
+          type="button"
+          class="relative p-2.5 rounded-full bg-black/20 hover:bg-black/35 border border-white/15 text-white transition focus:outline-none focus:ring-2 focus:ring-white/60"
+          title="Unified Notifications"
+          aria-label="Unified Notifications"
+        >
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2c0 .5-.2 1-.6 1.4L4 17h5m6 0a3 3 0 11-6 0h6z" />
+          </svg>
+          <span
+            id="notifBadgeCount"
+            class="hidden -top-1 -right-1 absolute min-w-[18px] h-[18px] px-1 rounded-full bg-gwOrange text-white text-[10px] font-bold flex items-center justify-center shadow"
+          >0</span>
+        </button>
+
+        <button
+          id="accountBadgeBtn"
+          type="button"
+          class="flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-full bg-black/25 hover:bg-black/40 border border-white/20 text-white text-xs sm:text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-white/60"
+        >
+          <span id="accountAvatarDot" class="w-6 h-6 rounded-full bg-gwOrange text-white font-bold text-xs flex items-center justify-center shadow-inner">G</span>
+          <span id="accountBadgeLabel" class="max-w-[95px] sm:max-w-[130px] truncate">Sign In</span>
+        </button>
+      </div>
     </div>
 
-    <form id="searchForm" class="search-bar">
-      <input id="searchInput" type="text" placeholder="Search all videos & Shorts..." />
-      <button type="submit" class="secondary">Search</button>
-    </form>
+    <nav class="border-t border-white/10 bg-black/15" aria-label="Primary navigation">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 flex items-center justify-between gap-2 overflow-x-auto">
+        <div class="flex items-center gap-1 sm:gap-2 py-1.5">
+          <button type="button" data-nav-screen="home" class="gw-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">
+            <span>Home</span>
+          </button>
+          <button type="button" data-nav-screen="shorts" class="gw-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">
+            <span>Shorts</span>
+          </button>
+          <button type="button" data-nav-screen="videos" class="gw-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">
+            <span>Videos</span>
+          </button>
+          <button type="button" data-nav-screen="library" class="gw-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">
+            <span>Library</span>
+          </button>
+          <button type="button" data-nav-screen="profile" class="gw-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">
+            <span>Profile &amp; Settings</span>
+          </button>
+        </div>
 
-    <div class="nav-group">
-      <button type="button" id="browseTabBtn">Home</button>
-      <button type="button" id="createTabBtn" class="green">+ Create</button>
-      <button type="button" id="themeBtn" class="secondary">Theme</button>
-      <button type="button" id="authBtn" class="secondary">Sign In</button>
-    </div>
+        <div class="hidden lg:flex items-center gap-2 text-xs text-white/85 py-1.5">
+          <span>Startup screen:</span>
+          <span id="startupBadgeText" class="px-2.5 py-0.5 rounded-full bg-white/15 font-semibold capitalize">Home</span>
+        </div>
+      </div>
+    </nav>
   </header>
 
-  <main>
-    <section id="pasteSection" class="card">
-      <form id="pasteForm" class="row paste-bar">
-        <input id="pasteUrlInput" type="text" placeholder="Paste any YouTube video or YouTube Shorts link to play unmuted..." />
-        <button type="submit">Play with Sound</button>
-        <button type="button" id="playShortBtn" class="secondary">Play as 9:16 Short</button>
-      </form>
-    </section>
+  <main id="appMain" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-8"></main>
 
-    <section id="playerSection" class="card hidden">
-      <div class="row" style="justify-content: space-between; margin-bottom: 12px;">
-        <strong id="nowPlayingTitle">Now Playing</strong>
-        <div class="row">
-          <a id="externalYtBtn" class="btn-link secondary" target="_blank" rel="noopener">Watch on YouTube ↗</a>
-          <button type="button" id="toggleRatioBtn" class="secondary">Toggle 16:9 / 9:16</button>
-          <button type="button" id="closePlayerBtn" class="secondary">Close Player</button>
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-3 sm:px-0"></div>
+
+  <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+    <div class="gw-elevated w-full max-w-md rounded-3xl p-5 sm:p-6 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h2 id="authModalTitle" class="font-display text-xl font-bold gw-video-title">GoWatch Account</h2>
+          <p class="text-xs gw-muted">Sign in to sync history, likes, linked YouTube accounts &amp; alerts</p>
         </div>
+        <button id="closeAuthModalBtn" type="button" class="p-2 rounded-full gw-surface gw-surface-hover transition" aria-label="Close modal">✕</button>
       </div>
-      <div id="playerWrap" class="player-wrap">
-        <iframe
-          id="ytFrame"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen>
-        </iframe>
-        <video id="localVideoPlayer" class="hidden" controls playsinline></video>
-      </div>
-    </section>
-
-    <section id="browseSection" class="card">
-      <div class="filter-pills">
-        <button type="button" id="pillAll">All</button>
-        <button type="button" id="pillVideos" class="secondary">Videos (16:9)</button>
-        <button type="button" id="pillShorts" class="secondary">Shorts (9:16)</button>
-        <button type="button" id="pillMine" class="secondary">My Recordings</button>
-      </div>
-
-      <div id="youtubeSearchBanner" class="card hidden" style="margin-bottom: 16px;">
-        <div class="row" style="justify-content: space-between;">
-          <span id="ytSearchLabel">Search YouTube for more results:</span>
-          <a id="ytSearchLink" class="btn-link" target="_blank" rel="noopener">Find on YouTube ↗</a>
-        </div>
-      </div>
-
-      <div id="videoGrid" class="grid"></div>
-    </section>
-
-    <section id="createSection" class="card hidden">
-      <h2 style="margin-top: 0;">Record Your Own Video or Short</h2>
-      <div class="row" style="margin-bottom: 14px;">
-        <button type="button" id="startCamBtn">1. Turn On Camera & Mic</button>
-        <button type="button" id="recBtn" class="secondary" disabled>2. Start Recording</button>
-        <button type="button" id="previewAspectBtn" class="secondary">Switch 16:9 / 9:16 Short</button>
-      </div>
-      <div id="recWrap" class="player-wrap">
-        <video id="livePreview" autoplay muted playsinline></video>
-      </div>
-      <p style="color: var(--muted); font-size: 0.9rem; margin-top: 10px;">
-        When you stop recording, your video automatically gets added to <strong>Home → My Recordings</strong> with unmuted audio!
-      </p>
-    </section>
-  </main>
-
-  <div id="authModal" class="modal-backdrop hidden">
-    <div class="modal-box">
-      <h3 style="margin-top: 0;">Sign in to GoWatch</h3>
-      <form id="authForm">
-        <div style="margin-bottom: 12px;">
-          <input id="emailInput" type="email" placeholder="Enter your email address..." required />
-        </div>
-        <div class="row">
-          <button type="submit">Continue</button>
-          <button type="button" id="cancelAuthBtn" class="secondary">Cancel</button>
-        </div>
-      </form>
+      <div id="authModalBody"></div>
     </div>
   </div>
 
+  <div id="notifModal" class="fixed inset-0 z-50 hidden items-center justify-end bg-black/65 backdrop-blur-xs" role="dialog" aria-modal="true" aria-label="Unified Notifications">
+    <div class="gw-elevated w-full max-w-md h-full p-5 sm:p-6 shadow-2xl flex flex-col justify-between overflow-hidden">
+      <div class="flex items-center justify-between pb-4 border-b border-[var(--gw-border)]">
+        <div>
+          <h2 class="font-display text-xl font-bold gw-video-title">Unified Notifications</h2>
+          <p class="text-xs gw-muted">New videos, Shorts &amp; linked YouTube account updates</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="markAllReadBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-gwPurpleBright/20 text-gwPurpleBright hover:bg-gwPurpleBright/30 transition">Mark all read</button>
+          <button id="closeNotifModalBtn" type="button" class="p-2 rounded-full gw-surface gw-surface-hover transition" aria-label="Close notifications">✕</button>
+        </div>
+      </div>
+      <div id="notifListContainer" class="flex-1 overflow-y-auto py-4 space-y-3"></div>
+      <div class="pt-3 border-t border-[var(--gw-border)] flex items-center justify-between text-xs gw-muted">
+        <span>Synced with linked YouTube feeds</span>
+        <button id="goToLinkedFromNotifBtn" type="button" class="font-semibold text-gwOrange hover:underline">Manage Linked Accounts →</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t border-[var(--gw-border)] py-6 mt-10">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs gw-muted">
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <span class="gw-logo-badge inline-flex items-center rounded-full px-2 py-0.5">
+          <img
+            src="gw logo.jpeg"
+            alt="GO-WATCH"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+            class="h-4 w-auto select-none"
+          />
+          <span class="hidden font-display font-bold text-xs items-center select-none">
+            <span class="text-[#ff6b1a]">GO</span><span class="gw-logo-hyphen"><span></span><span></span></span><span class="text-[#22c55e]">WATCH</span>
+          </span>
+        </span>
+        <span>• One place. All your videos.</span>
+      </div>
+      <div>16:9 Videos &amp; 9:16 Looping Shorts • Dark, Light &amp; Purple Modes</div>
+    </div>
+  </footer>
+
   <script>
-    (function () {
-      const catalog = [
-        { id: 'jfKfPfyJRdk', title: 'lofi hip hop radio - beats to relax/study to', channel: 'Music · Lofi Girl', type: 'video' },
-        { id: 'LXb3EKWsInQ', title: 'COSTA RICA IN 4K 60fps HDR (Ultra HD)', channel: 'Travel & Nature · 4K', type: 'video' },
-        { id: 'aqz-KE-bpKQ', title: 'Big Buck Bunny 60fps 4K - Blender Open Movie', channel: 'Animation · Blender', type: 'video' },
-        { id: 'tO01J-M3g0U', title: '4K African Wildlife — Nature & Animals', channel: 'Wildlife · Nature', type: 'video' },
-        { id: 'fJ9rUzIMcZQ', title: 'Queen – Bohemian Rhapsody (Official Video)', channel: 'Classic Rock · Queen', type: 'video' },
-        { id: '9bZkp7q19f0', title: 'PSY - GANGNAM STYLE (Official)', channel: 'Pop Music · PSY', type: 'video' },
-        { id: 'OPf0YbXqDm0', title: 'Mark Ronson - Uptown Funk ft. Bruno Mars', channel: 'Dance & Funk · Music', type: 'video' },
-        { id: 'kJQP7kiw5Fk', title: 'Luis Fonsi - Despacito ft. Daddy Yankee', channel: 'Latin Pop · Music', type: 'video' },
-        { id: 'C0DP6ze97A0', title: 'Sample Testing Video — Tech & Media', channel: 'Tech & Demos', type: 'video' },
-        { id: 'M7lc1UVf-VE', title: 'YouTube Developers Live — Tech & Coding', channel: 'Tech & Web', type: 'video' },
-        { id: 'jNQXAC9IVRw', title: 'Me at the zoo (First YouTube Video)', channel: 'History · Shorts', type: 'short' },
-        { id: '2Vv-BfVoq4g', title: 'Ed Sheeran - Perfect (Official Music Video)', channel: 'Acoustic & Pop · Music', type: 'video' }
-      ];
+    const STORAGE_KEY = 'gowatch_prototype_state_v1';
 
-      let currentCategory = 'all';
-      let activePlayingId = null;
-      const themes = ['', 'theme-light', 'theme-purple'];
-      let themeIndex = 0;
+    const MEDIA_CATALOG = [
+      {
+        id: 'vid-synth-studio',
+        type: 'video',
+        aspect: '16:9',
+        title: 'Building a Tape-Loop Ambient Synth Rig in One Afternoon',
+        channel: 'Analog Signal Lab',
+        channelHandle: '@analogsignallab',
+        category: 'Music',
+        following: true,
+        trending: true,
+        duration: '14:28',
+        durationSec: 868,
+        views: '184K views',
+        uploaded: '2 days ago',
+        accentFrom: '#7c3aed',
+        accentTo: '#ff6b1a',
+        badgeText: '16:9 • MUSIC & GEAR',
+        description: 'Walkthrough of splicing cassette tape loops, running warm pad chords through a stereo delay, and recording a live ambient session.',
+        chapters: ['0:00 Intro & Tape Loops', '3:40 Patching the Synth', '8:15 Stereo Delay Trick'],
+      },
+      {
+        id: 'vid-web-craft',
+        type: 'video',
+        aspect: '16:9',
+        title: 'Designing Calm, High-Contrast Video Interfaces That Feel Fast',
+        channel: 'Pixel & Frame',
+        channelHandle: '@pixelandframe',
+        category: 'Trending',
+        following: true,
+        trending: true,
+        duration: '11:05',
+        durationSec: 665,
+        views: '92K views',
+        uploaded: '4 days ago',
+        accentFrom: '#6d28d9',
+        accentTo: '#22c55e',
+        badgeText: '16:9 • DESIGN & UI',
+        description: 'How color hierarchy, crisp typography, and instant state transitions help viewers jump between long-form videos and Shorts.',
+        chapters: ['0:00 Why Layout Rhythm Matters', '2:55 Dark, Light & Purple Themes', '6:40 Thumbnails & Scannability'],
+      },
+      {
+        id: 'short-bassline-flip',
+        type: 'short',
+        aspect: '9:16',
+        title: '30-Second Funk Bassline Flip',
+        channel: 'Groove Mechanics',
+        channelHandle: '@groovemechanics',
+        category: 'Music',
+        following: true,
+        trending: true,
+        duration: '0:28',
+        durationSec: 28,
+        views: '412K views',
+        uploaded: '1 day ago',
+        accentFrom: '#ff6b1a',
+        accentTo: '#a855f7',
+        badgeText: '9:16 SHORT • LOOP',
+        description: 'Turning a plain four-bar chord loop into a bouncy syncopated groove in under thirty seconds.',
+        chapters: ['0:00 Dry Chord Loop', '0:11 Bassline Drops In'],
+      },
+      {
+        id: 'short-shortcut-trick',
+        type: 'short',
+        aspect: '9:16',
+        title: 'Keyboard Shortcut That Saves Hours',
+        channel: 'Pixel & Frame',
+        channelHandle: '@pixelandframe',
+        category: 'Trending',
+        following: true,
+        trending: true,
+        duration: '0:22',
+        durationSec: 22,
+        views: '305K views',
+        uploaded: '18 hours ago',
+        accentFrom: '#22c55e',
+        accentTo: '#6d28d9',
+        badgeText: '9:16 SHORT • LOOP',
+        description: 'Fast window tiling and instant search workflows for smooth browser multitasking.',
+        chapters: ['0:00 Before', '0:09 After'],
+      },
+    ];
 
-      function cycleTheme() {
-        themeIndex = (themeIndex + 1) % themes.length;
-        document.body.className = themes[themeIndex];
-      }
+    const DEFAULT_STATE = {
+      theme: 'dark',
+      startupScreen: 'home',
+      activeScreen: 'home',
+      activeCategory: 'All',
+      searchQuery: '',
+      activeMediaId: 'vid-synth-studio',
+      isPlaying: true,
+      isMuted: false,
+      loopShort: true,
+      progressPct: 24,
+      watchHistory: ['vid-synth-studio', 'short-bassline-flip'],
+      likedIds: ['vid-synth-studio'],
+      comments: {
+        'vid-synth-studio': [
+          { id: 'c1', author: 'Maya K.', time: '2h ago', text: 'That tape loop delay trick is super clean!' },
+        ],
+      },
+      user: {
+        signedIn: false,
+        name: 'Guest Viewer',
+        email: '',
+        provider: null,
+      },
+      linkedAccounts: [
+        {
+          id: 'yt-main',
+          label: 'Main YouTube Account',
+          handle: '@mattware64',
+          connected: true,
+          lastSync: 'Just now',
+        },
+      ],
+      syncSettings: {
+        subscriptions: true,
+        newVideos: true,
+        newShorts: true,
+        favorites: true,
+      },
+      notifications: [
+        {
+          id: 'n1',
+          kind: 'video',
+          source: 'Main YouTube • Analog Signal Lab',
+          title: 'New 16:9 Video: Building a Tape-Loop Ambient Synth Rig',
+          time: '12m ago',
+          targetId: 'vid-synth-studio',
+          read: false,
+        },
+        {
+          id: 'n2',
+          kind: 'short',
+          source: 'Shorts Feed • Groove Mechanics',
+          title: 'New Looping Short: 30-Second Funk Bassline Flip',
+          time: '38m ago',
+          targetId: 'short-bassline-flip',
+          read: false,
+        },
+        {
+          id: 'n3',
+          kind: 'account',
+          source: 'Linked YouTube Account',
+          title: 'Subscription feed synced with GoWatch',
+          time: '1h ago',
+          targetId: 'vid-web-craft',
+          read: true,
+        },
+      ],
+    };
 
-      function openAuthModal() {
-        document.getElementById('authModal').classList.remove('hidden');
-      }
-
-      function closeAuthModal() {
-        document.getElementById('authModal').classList.add('hidden');
-      }
-
-      function handleEmailSignIn(e) {
-        e.preventDefault();
-        const email = document.getElementById('emailInput').value.trim();
-        if (!email) return;
-        document.getElementById('authBtn').textContent = email.split('@')[0];
-        closeAuthModal();
-      }
-
-      function switchTab(tab) {
-        const isBrowse = tab === 'browse';
-        document.getElementById('browseSection').classList.toggle('hidden', !isBrowse);
-        document.getElementById('pasteSection').classList.toggle('hidden', !isBrowse);
-        document.getElementById('createSection').classList.toggle('hidden', isBrowse);
-        document.getElementById('browseTabBtn').className = isBrowse ? '' : 'secondary';
-        document.getElementById('createTabBtn').className = isBrowse ? 'green' : '';
-      }
-
-      function extractVideoId(input) {
-        const clean = input.trim();
-        if (/^[a-zA-Z0-9_-]{11}$/.test(clean)) return { id: clean, isShort: false };
-        try {
-          const url = new URL(clean);
-          if (url.pathname.startsWith('/shorts/')) {
-            return { id: url.pathname.split('/shorts/')[1].split('/')[0], isShort: true };
-          }
-          if (url.hostname.includes('youtu.be')) {
-            return { id: url.pathname.slice(1).split('/')[0], isShort: false };
-          }
-          if (url.searchParams.get('v')) {
-            return { id: url.searchParams.get('v'), isShort: false };
-          }
-        } catch (err) {}
-        return null;
-      }
-
-      function playPastedLink(forceShort) {
-        const raw = document.getElementById('pasteUrlInput').value;
-        const parsed = extractVideoId(raw);
-        if (!parsed || !parsed.id) {
-          alert('Please paste a valid YouTube video or YouTube Shorts link.');
-          return;
-        }
-        const isShort = Boolean(forceShort) || parsed.isShort;
-        const item = {
-          id: parsed.id,
-          title: isShort ? `Pasted YouTube Short (${parsed.id})` : `Pasted YouTube Video (${parsed.id})`,
-          channel: 'YouTube',
-          type: isShort ? 'short' : 'video',
-          isShort: isShort
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          user: { ...structuredClone(DEFAULT_STATE.user), ...(parsed.user || {}) },
+          syncSettings: { ...structuredClone(DEFAULT_STATE.syncSettings), ...(parsed.syncSettings || {}) },
         };
-        if (!catalog.some(x => x.id === item.id)) {
-          catalog.unshift(item);
-          filterFeed();
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    let state = loadState();
+    state.activeScreen = state.startupScreen || 'home';
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'gw-elevated px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-medium shadow-xl pointer-events-auto';
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 2800);
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-gw-theme', state.theme);
+      document.querySelectorAll('.theme-quick-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-theme-option') === state.theme;
+        btn.className = active
+          ? 'theme-quick-btn px-2.5 py-1 rounded-full text-xs font-semibold transition bg-white text-gwPurple shadow'
+          : 'theme-quick-btn px-2.5 py-1 rounded-full text-xs font-semibold transition text-white/85 hover:text-white';
+      });
+      document.getElementById('startupBadgeText').textContent = state.startupScreen;
+      const dot = document.getElementById('accountAvatarDot');
+      const label = document.getElementById('accountBadgeLabel');
+      if (state.user.signedIn) {
+        dot.textContent = (state.user.name || 'U')[0].toUpperCase();
+        label.textContent = state.user.name || state.user.email;
+      } else {
+        dot.textContent = 'G';
+        label.textContent = 'Sign In';
+      }
+      const unread = state.notifications.filter((n) => !n.read).length;
+      const badge = document.getElementById('notifBadgeCount');
+      badge.textContent = unread;
+      badge.classList.toggle('hidden', unread === 0);
+    }
+
+    function getFilteredMedia() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return MEDIA_CATALOG.filter((item) => {
+        if (state.activeScreen === 'shorts' && item.type !== 'short') return false;
+        if (state.activeScreen === 'videos' && item.type !== 'video') return false;
+        if (state.activeScreen === 'home' && state.activeCategory !== 'All') {
+          if (state.activeCategory === 'Following' && !item.following) return false;
+          if (state.activeCategory === 'Trending' && !item.trending) return false;
+          if (state.activeCategory === 'Music' && item.category !== 'Music') return false;
         }
-        document.getElementById('pasteUrlInput').value = '';
-        playItem(item);
+        if (!q) return true;
+        return (
+          item.title.toLowerCase().includes(q) ||
+          item.channel.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q)
+        );
+      });
+    }
+
+    function openWatch(mediaId) {
+      const item = MEDIA_CATALOG.find((m) => m.id === mediaId) || MEDIA_CATALOG[0];
+      state.activeMediaId = item.id;
+      state.activeScreen = 'watch';
+      state.isPlaying = true;
+      state.progressPct = 15;
+      if (!state.watchHistory.includes(item.id)) {
+        state.watchHistory.unshift(item.id);
+      }
+      saveState();
+      render();
+    }
+
+    function renderMediaCard(item) {
+      const isShort = item.type === 'short';
+      const liked = state.likedIds.includes(item.id);
+      return `
+        <article class="gw-surface gw-surface-hover rounded-2xl overflow-hidden flex flex-col justify-between shadow-sm">
+          <div
+            data-watch-id="${item.id}"
+            style="background: linear-gradient(135deg, ${item.accentFrom}, ${item.accentTo});"
+            class="${isShort ? 'aspect-[9/14]' : 'aspect-video'} p-4 flex flex-col justify-between cursor-pointer text-white relative"
+          >
+            <div class="flex items-center justify-between gap-2 text-[11px] font-bold">
+              <span class="px-2.5 py-1 rounded-full bg-black/40 backdrop-blur-xs">${item.badgeText}</span>
+              <span class="px-2 py-0.5 rounded-full bg-black/45">${item.duration}</span>
+            </div>
+            <div>
+              <div class="text-xs font-semibold opacity-90">${item.channel}</div>
+              <div class="font-display font-bold text-base leading-snug mt-0.5">${item.title}</div>
+            </div>
+          </div>
+          <div class="p-3.5 flex items-center justify-between gap-2 text-xs">
+            <span class="gw-muted truncate">${item.views} • ${item.uploaded}</span>
+            <button
+              type="button"
+              data-like-id="${item.id}"
+              class="px-2.5 py-1 rounded-full font-semibold transition ${liked ? 'bg-gwOrange text-white' : 'gw-elevated gw-video-title'}"
+            >
+              ${liked ? 'Liked' : 'Like'}
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function render() {
+      applyTheme();
+      document.querySelectorAll('.gw-nav-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-nav-screen') === state.activeScreen;
+        btn.className = active
+          ? 'gw-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap bg-white text-gwPurple shadow'
+          : 'gw-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap text-white/85 hover:bg-white/10';
+      });
+
+      const main = document.getElementById('appMain');
+      const items = getFilteredMedia();
+
+      if (state.activeScreen === 'watch') {
+        const current = MEDIA_CATALOG.find((m) => m.id === state.activeMediaId) || MEDIA_CATALOG[0];
+        const isShort = current.type === 'short';
+        const itemComments = state.comments[current.id] || [];
+        main.innerHTML = `
+          <div class="space-y-5">
+            <button type="button" id="backFromWatchBtn" class="px-4 py-2 rounded-full gw-surface gw-surface-hover text-xs font-semibold">← Back to feed</button>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div class="lg:col-span-2 space-y-4">
+                <div class="${isShort ? 'max-w-sm mx-auto aspect-[9/16]' : 'aspect-video'} rounded-3xl overflow-hidden shadow-xl flex flex-col justify-between p-6 text-white" style="background: linear-gradient(135deg, ${current.accentFrom}, ${current.accentTo});">
+                  <div class="flex items-center justify-between text-xs font-bold">
+                    <span class="px-3 py-1 rounded-full bg-black/40">${current.badgeText}</span>
+                    <span class="px-3 py-1 rounded-full bg-black/40">${current.aspect}</span>
+                  </div>
+                  <div class="bg-black/45 backdrop-blur-xs rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                      <span class="font-display font-bold text-lg">${current.title}</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-white/20 overflow-hidden">
+                      <div class="h-full bg-gwOrange" style="width: ${state.progressPct}%"></div>
+                    </div>
+                    <div class="flex items-center justify-between text-xs">
+                      <button type="button" id="togglePlayBtn" class="px-3.5 py-1.5 rounded-full bg-white text-black font-bold">${state.isPlaying ? 'Pause' : 'Play'}</button>
+                      <span class="gw-muted">${current.channel} • ${current.duration}</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="gw-surface rounded-2xl p-4 space-y-2">
+                  <h1 class="font-display text-xl font-bold gw-video-title">${current.title}</h1>
+                  <p class="text-xs gw-muted">${current.channel} (${current.channelHandle}) • ${current.views} • ${current.uploaded}</p>
+                  <p class="text-sm leading-relaxed pt-1">${current.description}</p>
+                </div>
+                <div class="gw-surface rounded-2xl p-4 space-y-3">
+                  <h2 class="font-display font-bold text-base gw-video-title">Notes (${itemComments.length})</h2>
+                  <form id="commentForm" class="flex gap-2">
+                    <input id="commentInput" type="text" placeholder="Add a note about this video..." class="flex-1 px-3.5 py-2 rounded-xl gw-elevated text-sm focus:outline-none" />
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-gwPurpleBright text-white text-sm font-semibold">Post</button>
+                  </form>
+                  <div class="space-y-2">
+                    ${itemComments.map((c) => `
+                      <div class="p-3 rounded-xl gw-elevated text-xs">
+                        <div class="font-semibold">${c.author} <span class="gw-muted font-normal">• ${c.time}</span></div>
+                        <div class="mt-1">${c.text}</div>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+              <div class="space-y-3">
+                <h2 class="font-display font-bold text-base gw-video-title">Up Next</h2>
+                ${MEDIA_CATALOG.filter((m) => m.id !== current.id).map((next) => `
+                  <div data-watch-id="${next.id}" class="gw-surface gw-surface-hover rounded-2xl p-3 cursor-pointer">
+                    <div class="text-[11px] font-bold text-gwOrange">${next.aspect} • ${next.duration}</div>
+                    <div class="font-semibold text-sm gw-video-title mt-0.5">${next.title}</div>
+                    <div class="text-xs gw-muted mt-0.5">${next.channel}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.activeScreen === 'profile') {
+        main.innerHTML = `
+          <div class="space-y-6">
+            <div class="gw-surface rounded-3xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h1 class="font-display text-2xl font-bold gw-video-title">Profile &amp; Settings</h1>
+                <p class="text-sm gw-muted">${state.user.signedIn ? `Signed in as ${state.user.name} (${state.user.email})` : 'Browsing as Guest — sign in to personalize your account'}</p>
+              </div>
+              <button type="button" id="openAuthFromProfileBtn" class="px-4 py-2 rounded-xl bg-gwOrange text-white text-sm font-semibold">
+                ${state.user.signedIn ? 'Account Settings' : 'Sign In'}
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="gw-surface rounded-3xl p-5 space-y-3">
+                <h2 class="font-display font-bold text-lg gw-video-title">Appearance Theme</h2>
+                <div class="flex gap-2 flex-wrap">
+                  ${['dark', 'light', 'purple'].map((t) => `
+                    <button type="button" data-set-theme="${t}" class="px-4 py-2 rounded-xl text-sm font-semibold capitalize ${state.theme === t ? 'bg-gwPurpleBright text-white' : 'gw-elevated gw-video-title'}">${t}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="gw-surface rounded-3xl p-5 space-y-3">
+                <h2 class="font-display font-bold text-lg gw-video-title">Startup Screen</h2>
+                <div class="flex gap-2 flex-wrap">
+                  ${['home', 'shorts', 'videos'].map((s) => `
+                    <button type="button" data-set-startup="${s}" class="px-4 py-2 rounded-xl text-sm font-semibold capitalize ${state.startupScreen === s ? 'bg-gwGreen text-black' : 'gw-elevated gw-video-title'}">${s}</button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        const headingMap = {
+          home: 'Home Feed',
+          shorts: 'Shorts (9:16)',
+          videos: 'Videos (16:9)',
+          library: 'Your Library',
+        };
+        const listToShow = state.activeScreen === 'library'
+          ? MEDIA_CATALOG.filter((m) => state.watchHistory.includes(m.id) || state.likedIds.includes(m.id))
+          : items;
+
+        main.innerHTML = `
+          <div class="space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h1 class="font-display text-2xl sm:text-3xl font-bold gw-video-title">${headingMap[state.activeScreen] || 'GoWatch'}</h1>
+                <p class="text-xs sm:text-sm gw-muted">One place for 16:9 videos and 9:16 Shorts</p>
+              </div>
+              ${state.activeScreen === 'home' ? `
+                <div class="flex items-center gap-2 flex-wrap">
+                  ${['All', 'Following', 'Trending', 'Music'].map((cat) => `
+                    <button
+                      type="button"
+                      data-category="${cat}"
+                      class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${state.activeCategory === cat ? 'bg-gwPurpleBright text-white' : 'gw-surface gw-surface-hover gw-video-title'}"
+                    >${cat}</button>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+
+            ${listToShow.length === 0
+              ? `<div class="gw-surface rounded-3xl p-8 text-center text-sm gw-muted">No matching items found. Try clearing your search or switching tabs.</div>`
+              : `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">${listToShow.map(renderMediaCard).join('')}</div>`
+            }
+          </div>
+        `;
       }
 
-      function togglePlayerRatio() {
-        document.getElementById('playerWrap').classList.toggle('short-mode');
-      }
+      bindDynamicEvents();
+    }
 
-      function setCategory(cat) {
-        currentCategory = cat;
-        document.getElementById('pillAll').className = cat === 'all' ? '' : 'secondary';
-        document.getElementById('pillVideos').className = cat === 'video' ? '' : 'secondary';
-        document.getElementById('pillShorts').className = cat === 'short' ? '' : 'secondary';
-        document.getElementById('pillMine').className = cat === 'mine' ? '' : 'secondary';
-        filterFeed();
-      }
-
-      function filterFeed() {
-        const q = document.getElementById('searchInput').value.trim().toLowerCase();
-        const banner = document.getElementById('youtubeSearchBanner');
-        if (q) {
-          banner.classList.remove('hidden');
-          document.getElementById('ytSearchLabel').textContent = `Search YouTube for "${q}" to copy any video or Short link:`;
-          document.getElementById('ytSearchLink').href = `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
-        } else {
-          banner.classList.add('hidden');
-        }
-
-        const filtered = catalog.filter(item => {
-          const matchesCat = currentCategory === 'all' || item.type === currentCategory;
-          const matchesQuery = !q || item.title.toLowerCase().includes(q) || item.channel.toLowerCase().includes(q);
-          return matchesCat && matchesQuery;
+    function openAuthModal() {
+      const body = document.getElementById('authModalBody');
+      if (state.user.signedIn) {
+        body.innerHTML = `
+          <div class="space-y-4 text-sm">
+            <div class="p-4 rounded-2xl gw-surface">
+              <div class="font-bold">${state.user.name}</div>
+              <div class="text-xs gw-muted">${state.user.email}</div>
+            </div>
+            <button type="button" id="signOutBtn" class="w-full py-2.5 rounded-xl bg-red-600 text-white font-semibold">Sign Out</button>
+          </div>
+        `;
+        document.getElementById('signOutBtn').addEventListener('click', () => {
+          state.user = { signedIn: false, name: 'Guest Viewer', email: '', provider: null };
+          saveState();
+          closeAuthModal();
+          render();
+          showToast('Signed out');
         });
-        renderGrid(filtered);
+      } else {
+        body.innerHTML = `
+          <form id="emailSignInForm" class="space-y-3">
+            <input id="signInName" type="text" placeholder="Your name (optional)" class="w-full px-3.5 py-2.5 rounded-xl gw-surface text-sm focus:outline-none" />
+            <input id="signInEmail" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl gw-surface text-sm focus:outline-none" />
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-gwOrange text-white font-semibold text-sm">Continue with Email</button>
+          </form>
+        `;
+        document.getElementById('emailSignInForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const email = document.getElementById('signInEmail').value.trim();
+          const name = document.getElementById('signInName').value.trim() || email.split('@')[0];
+          state.user = { signedIn: true, name, email, provider: 'Email' };
+          saveState();
+          closeAuthModal();
+          render();
+          showToast(`Signed in as ${name}`);
+        });
       }
+      const modal = document.getElementById('authModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
 
-      function deleteItem(event, id) {
-        event.stopPropagation();
-        const idx = catalog.findIndex(item => item.id === id);
-        if (idx === -1) return;
-        const removed = catalog[idx];
-        if (removed.localUrl) {
-          URL.revokeObjectURL(removed.localUrl);
-        }
-        catalog.splice(idx, 1);
-        if (activePlayingId === id) {
-          closePlayer();
-        }
-        filterFeed();
-      }
+    function closeAuthModal() {
+      const modal = document.getElementById('authModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
 
-      function renderGrid(items) {
-        const grid = document.getElementById('videoGrid');
-        grid.innerHTML = '';
-        if (items.length === 0) {
-          grid.innerHTML = '<p style="color: var(--muted);">No matching videos in this tab yet. Paste a link above or record your own!</p>';
-          return;
-        }
-        items.forEach(item => {
-          const card = document.createElement('div');
-          card.className = 'video-card';
-          const thumbSrc = item.thumbUrl || `https://i.ytimg.com/vi/${item.id}/hqdefault.jpg`;
-          const isShort = item.type === 'short' || item.isShort;
+    function openNotifModal() {
+      const list = document.getElementById('notifListContainer');
+      list.innerHTML = state.notifications.map((n) => `
+        <div data-notif-id="${n.id}" class="p-3.5 rounded-2xl gw-surface gw-surface-hover cursor-pointer space-y-1 ${n.read ? 'opacity-75' : ''}">
+          <div class="text-[11px] font-bold text-gwOrange">${n.source} • ${n.time}</div>
+          <div class="text-sm font-semibold gw-video-title">${n.title}</div>
+        </div>
+      `).join('');
+      list.querySelectorAll('[data-notif-id]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const id = el.getAttribute('data-notif-id');
+          const n = state.notifications.find((x) => x.id === id);
+          if (n) n.read = true;
+          saveState();
+          closeNotifModal();
+          if (n && n.targetId) openWatch(n.targetId);
+          else render();
+        });
+      });
+      const modal = document.getElementById('notifModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
 
-          const thumbWrap = document.createElement('div');
-          thumbWrap.className = `thumb-wrap ${isShort ? 'short' : ''}`;
-          thumbWrap.innerHTML = `
-            <img src="${thumbSrc}" alt="${item.title}" />
-            <span class="badge ${isShort ? 'short' : ''}">${item.type === 'mine' ? 'MY RECORDING' : (isShort ? 'SHORT' : 'VIDEO')}</span>
-          `;
-          thumbWrap.addEventListener('click', () => playItem(item));
+    function closeNotifModal() {
+      const modal = document.getElementById('notifModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
 
-          const info = document.createElement('div');
-          info.className = 'video-info';
+    function bindDynamicEvents() {
+      document.querySelectorAll('[data-watch-id]').forEach((el) => {
+        el.addEventListener('click', () => openWatch(el.getAttribute('data-watch-id')));
+      });
 
-          const topText = document.createElement('div');
-          const titleEl = document.createElement('div');
-          titleEl.className = 'video-title';
-          titleEl.textContent = item.title;
-          titleEl.addEventListener('click', () => playItem(item));
+      document.querySelectorAll('[data-like-id]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = btn.getAttribute('data-like-id');
+          if (state.likedIds.includes(id)) {
+            state.likedIds = state.likedIds.filter((x) => x !== id);
+          } else {
+            state.likedIds.push(id);
+          }
+          saveState();
+          render();
+        });
+      });
 
-          const metaEl = document.createElement('div');
-          metaEl.className = 'video-meta';
-          metaEl.textContent = item.channel;
+      document.querySelectorAll('[data-category]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeCategory = btn.getAttribute('data-category');
+          saveState();
+          render();
+        });
+      });
 
-          topText.appendChild(titleEl);
-          topText.appendChild(metaEl);
+      document.querySelectorAll('[data-set-theme]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.theme = btn.getAttribute('data-set-theme');
+          saveState();
+          render();
+        });
+      });
 
-          const footer = document.createElement('div');
-          footer.className = 'card-footer';
+      document.querySelectorAll('[data-set-startup]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.startupScreen = btn.getAttribute('data-set-startup');
+          saveState();
+          render();
+          showToast(`Startup screen set to ${state.startupScreen}`);
+        });
+      });
 
-          const hintEl = document.createElement('span');
-          hintEl.className = 'video-meta';
-          hintEl.textContent = 'Click to play';
-
-          const delBtn = document.createElement('button');
-          delBtn.type = 'button';
-          delBtn.className = 'delete-btn';
-          delBtn.textContent = 'Delete';
-          delBtn.addEventListener('click', (e) => deleteItem(e, item.id));
-
-          footer.appendChild(hintEl);
-          footer.appendChild(delBtn);
-
-          info.appendChild(topText);
-          info.appendChild(footer);
-
-          card.appendChild(thumbWrap);
-          card.appendChild(info);
-          grid.appendChild(card);
+      const backBtn = document.getElementById('backFromWatchBtn');
+      if (backBtn) {
+        backBtn.addEventListener('click', () => {
+          state.activeScreen = state.startupScreen || 'home';
+          saveState();
+          render();
         });
       }
 
-      function playItem(item) {
-        switchTab('browse');
-        activePlayingId = item.id;
-        const section = document.getElementById('playerSection');
-        const wrap = document.getElementById('playerWrap');
-        const ytFrame = document.getElementById('ytFrame');
-        const localVid = document.getElementById('localVideoPlayer');
-        const extBtn = document.getElementById('externalYtBtn');
-        const isShort = item.type === 'short' || item.isShort;
-
-        section.classList.remove('hidden');
-        wrap.classList.toggle('short-mode', !!isShort);
-        document.getElementById('nowPlayingTitle').textContent = item.title;
-
-        if (item.localUrl) {
-          extBtn.classList.add('hidden');
-          ytFrame.classList.add('hidden');
-          ytFrame.src = '';
-          localVid.classList.remove('hidden');
-          localVid.src = item.localUrl;
-          localVid.muted = false;
-          localVid.play();
-        } else {
-          extBtn.classList.remove('hidden');
-          extBtn.href = isShort
-            ? `https://www.youtube.com/shorts/${item.id}`
-            : `https://www.youtube.com/watch?v=${item.id}`;
-          localVid.pause();
-          localVid.classList.add('hidden');
-          ytFrame.classList.remove('hidden');
-          ytFrame.src = `https://www.youtube.com/embed/${item.id}?autoplay=1&mute=0&playsinline=1&rel=0`;
-        }
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+      const playBtn = document.getElementById('togglePlayBtn');
+      if (playBtn) {
+        playBtn.addEventListener('click', () => {
+          state.isPlaying = !state.isPlaying;
+          saveState();
+          render();
+        });
       }
 
-      function closePlayer() {
-        activePlayingId = null;
-        document.getElementById('ytFrame').src = '';
-        const localVid = document.getElementById('localVideoPlayer');
-        localVid.pause();
-        localVid.src = '';
-        document.getElementById('playerSection').classList.add('hidden');
+      const commentForm = document.getElementById('commentForm');
+      if (commentForm) {
+        commentForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const input = document.getElementById('commentInput');
+          const text = input.value.trim();
+          if (!text) return;
+          const id = state.activeMediaId;
+          state.comments[id] = state.comments[id] || [];
+          state.comments[id].unshift({
+            id: 'c-' + Date.now(),
+            author: state.user.signedIn ? state.user.name : 'Guest Viewer',
+            time: 'Just now',
+            text,
+          });
+          input.value = '';
+          saveState();
+          render();
+        });
       }
 
-      let mediaStream = null;
-      let mediaRecorder = null;
-      let recordedChunks = [];
-      let isRecordShort = false;
+      const authProfileBtn = document.getElementById('openAuthFromProfileBtn');
+      if (authProfileBtn) authProfileBtn.addEventListener('click', openAuthModal);
+    }
 
-      function togglePreviewAspect() {
-        isRecordShort = !isRecordShort;
-        document.getElementById('recWrap').classList.toggle('short-mode', isRecordShort);
-      }
+    document.getElementById('brandLogoBtn').addEventListener('click', () => {
+      state.activeScreen = 'home';
+      saveState();
+      render();
+    });
 
-      async function startCamera() {
-        try {
-          mediaStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-          document.getElementById('livePreview').srcObject = mediaStream;
-          document.getElementById('recBtn').disabled = false;
-        } catch (err) {
-          alert('Could not access camera/mic. Make sure you are on https:// and allow permissions.');
-        }
-      }
+    document.querySelectorAll('[data-nav-screen]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.activeScreen = btn.getAttribute('data-nav-screen');
+        saveState();
+        render();
+      });
+    });
 
-      function toggleRecording() {
-        const btn = document.getElementById('recBtn');
-        if (!mediaRecorder || mediaRecorder.state === 'inactive') {
-          recordedChunks = [];
-          mediaRecorder = new MediaRecorder(mediaStream);
-          mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) recordedChunks.push(e.data); };
-          mediaRecorder.onstop = () => {
-            const blob = new Blob(recordedChunks, { type: 'video/webm' });
-            const url = URL.createObjectURL(blob);
-            const count = catalog.filter(x => x.type === 'mine').length + 1;
-            const newEntry = {
-              id: 'local-' + Date.now(),
-              title: `My GoWatch ${isRecordShort ? 'Short' : 'Video'} #${count}`,
-              channel: 'You',
-              type: 'mine',
-              isShort: isRecordShort,
-              localUrl: url,
-              thumbUrl: 'gw logo.jpeg'
-            };
-            catalog.unshift(newEntry);
-            setCategory('mine');
-            playItem(newEntry);
-          };
-          mediaRecorder.start();
-          btn.textContent = 'Stop Recording';
-          btn.className = 'danger';
-        } else {
-          mediaRecorder.stop();
-          btn.textContent = '2. Start Recording';
-          btn.className = 'secondary';
-        }
-      }
+    document.querySelectorAll('.theme-quick-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.theme = btn.getAttribute('data-theme-option');
+        saveState();
+        render();
+      });
+    });
 
-      document.getElementById('brandLogo').addEventListener('click', () => switchTab('browse'));
-      document.getElementById('searchForm').addEventListener('submit', (e) => { e.preventDefault(); filterFeed(); });
-      document.getElementById('searchInput').addEventListener('input', filterFeed);
-      document.getElementById('browseTabBtn').addEventListener('click', () => switchTab('browse'));
-      document.getElementById('createTabBtn').addEventListener('click', () => switchTab('create'));
-      document.getElementById('themeBtn').addEventListener('click', cycleTheme);
-      document.getElementById('authBtn').addEventListener('click', openAuthModal);
-      document.getElementById('pasteForm').addEventListener('submit', (e) => { e.preventDefault(); playPastedLink(false); });
-      document.getElementById('playShortBtn').addEventListener('click', () => playPastedLink(true));
-      document.getElementById('toggleRatioBtn').addEventListener('click', togglePlayerRatio);
-      document.getElementById('closePlayerBtn').addEventListener('click', closePlayer);
-      document.getElementById('pillAll').addEventListener('click', () => setCategory('all'));
-      document.getElementById('pillVideos').addEventListener('click', () => setCategory('video'));
-      document.getElementById('pillShorts').addEventListener('click', () => setCategory('short'));
-      document.getElementById('pillMine').addEventListener('click', () => setCategory('mine'));
-      document.getElementById('startCamBtn').addEventListener('click', startCamera);
-      document.getElementById('recBtn').addEventListener('click', toggleRecording);
-      document.getElementById('previewAspectBtn').addEventListener('click', togglePreviewAspect);
-      document.getElementById('authForm').addEventListener('submit', handleEmailSignIn);
-      document.getElementById('cancelAuthBtn').addEventListener('click', closeAuthModal);
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    searchInput.addEventListener('input', () => {
+      state.searchQuery = searchInput.value;
+      clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+      render();
+    });
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      state.searchQuery = '';
+      clearSearchBtn.classList.add('hidden');
+      render();
+    });
 
-      renderGrid(catalog);
-    })();
+    document.getElementById('accountBadgeBtn').addEventListener('click', openAuthModal);
+    document.getElementById('closeAuthModalBtn').addEventListener('click', closeAuthModal);
+    document.getElementById('openNotificationsBtn').addEventListener('click', openNotifModal);
+    document.getElementById('closeNotifModalBtn').addEventListener('click', closeNotifModal);
+    document.getElementById('markAllReadBtn').addEventListener('click', () => {
+      state.notifications.forEach((n) => (n.read = true));
+      saveState();
+      openNotifModal();
+      applyTheme();
+    });
+    document.getElementById('goToLinkedFromNotifBtn').addEventListener('click', () => {
+      closeNotifModal();
+      state.activeScreen = 'profile';
+      saveState();
+      render();
+    });
+
+    render();
   </script>
 </body>
 </html>
