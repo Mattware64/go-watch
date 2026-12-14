@@ -38,12 +38,6 @@
       --gw-topbar-bg: #6d28d9;
       --gw-topbar-text: #ffffff;
       --gw-topbar-border: rgba(255, 255, 255, 0.14);
-      --gw-pill-bg: #23232d;
-      --gw-pill-text: #e2e8f0;
-      --gw-pill-active-bg: #7c3aed;
-      --gw-pill-active-text: #ffffff;
-      --gw-accent: #7c3aed;
-      --gw-accent-soft: rgba(124, 58, 237, 0.18);
     }
 
     html[data-gw-theme="light"] {
@@ -57,12 +51,6 @@
       --gw-topbar-bg: #6d28d9;
       --gw-topbar-text: #ffffff;
       --gw-topbar-border: rgba(255, 255, 255, 0.18);
-      --gw-pill-bg: #f1f0f7;
-      --gw-pill-text: #272733;
-      --gw-pill-active-bg: #6d28d9;
-      --gw-pill-active-text: #ffffff;
-      --gw-accent: #6d28d9;
-      --gw-accent-soft: rgba(109, 40, 217, 0.12);
     }
 
     html[data-gw-theme="purple"] {
@@ -76,12 +64,6 @@
       --gw-topbar-bg: #18181f;
       --gw-topbar-text: #ffffff;
       --gw-topbar-border: rgba(255, 255, 255, 0.1);
-      --gw-pill-bg: #2a1057;
-      --gw-pill-text: #f3e8ff;
-      --gw-pill-active-bg: #ff6b1a;
-      --gw-pill-active-text: #ffffff;
-      --gw-accent: #a78bfa;
-      --gw-accent-soft: rgba(255, 255, 255, 0.14);
     }
 
     body {
@@ -95,13 +77,11 @@
       background-color: var(--gw-topbar-bg);
       color: var(--gw-topbar-text);
       border-bottom: 1px solid var(--gw-topbar-border);
-      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .gw-surface {
       background-color: var(--gw-surface);
       border: 1px solid var(--gw-border);
-      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
     }
 
     .gw-surface-hover:hover {
@@ -121,110 +101,27 @@
       color: var(--gw-text);
     }
 
-    html[data-gw-theme="purple"] .gw-video-title,
-    html[data-gw-theme="purple"] h1,
-    html[data-gw-theme="purple"] h2,
-    html[data-gw-theme="purple"] h3 {
-      color: #ffffff;
-    }
-
-    .gw-logo-hyphen {
-      display: inline-flex;
-      align-items: center;
-      width: 18px;
-      height: 5px;
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 0 2px;
-      vertical-align: middle;
-      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
-    }
-
-    .gw-logo-hyphen span:first-child {
-      width: 50%;
-      height: 100%;
-      background-color: #ff6b1a;
-    }
-
-    .gw-logo-hyphen span:last-child {
-      width: 50%;
-      height: 100%;
-      background-color: #22c55e;
-    }
-
     .gw-logo-badge {
       background-color: #ffffff;
       border: 2px solid rgba(124, 58, 237, 0.55);
       box-shadow: 0 3px 12px rgba(0, 0, 0, 0.24);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    html[data-gw-theme="light"] .gw-logo-badge {
-      border-color: rgba(109, 40, 217, 0.45);
-      box-shadow: 0 2px 10px rgba(109, 40, 217, 0.14);
-    }
-
-    html[data-gw-theme="purple"] .gw-logo-badge {
-      border-color: rgba(255, 255, 255, 0.45);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-    }
-
-    .gw-logo-badge img {
-      display: block;
-      object-fit: contain;
-      max-width: none;
-    }
-
-    @keyframes eqBounce {
-      0%, 100% { transform: scaleY(0.28); }
-      50% { transform: scaleY(1); }
-    }
-
-    .eq-bar {
-      width: 3px;
-      height: 14px;
-      border-radius: 999px;
-      background: currentColor;
-      transform-origin: bottom;
-      animation: eqBounce 0.9s infinite ease-in-out;
-    }
-
-    .eq-bar:nth-child(2) { animation-delay: 0.2s; }
-    .eq-bar:nth-child(3) { animation-delay: 0.4s; }
-
-    .paused-eq .eq-bar {
-      animation: none;
-      transform: scaleY(0.35);
-    }
-
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(124, 58, 237, 0.35);
-      border-radius: 999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(124, 58, 237, 0.6);
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-gwPurpleBright selection:text-white">
+<body class="min-h-screen flex flex-col font-sans antialiased">
 
+  <!-- Top Navigation Bar -->
   <header class="gw-topbar sticky top-0 z-40 shadow-lg">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Single Brand Logo -->
       <button
         id="brandLogoBtn"
         type="button"
-        class="flex items-center gap-2.5 text-left rounded-2xl px-1.5 py-1 focus:outline-none focus:ring-2 focus:ring-white/60 hover:bg-white/10 transition group"
+        class="flex items-center gap-2.5 text-left rounded-2xl px-1.5 py-1 hover:bg-white/10 transition"
         title="GoWatch — One place. All your videos."
       >
         <div class="flex flex-col">
-          <span class="gw-logo-badge inline-flex items-center rounded-full px-2.5 py-1 group-hover:scale-[1.02]">
+          <span class="gw-logo-badge inline-flex items-center rounded-full px-2.5 py-1">
             <img
               src="gw logo.jpeg"
               alt="GO-WATCH logo"
@@ -232,9 +129,7 @@
               class="h-6 sm:h-7 w-auto select-none"
             />
             <span class="hidden font-display font-bold text-lg sm:text-xl tracking-tight leading-none items-center select-none">
-              <span style="color: #ff6b1a;">GO</span>
-              <span class="gw-logo-hyphen" aria-hidden="true"><span></span><span></span></span>
-              <span style="color: #22c55e;">WATCH</span>
+              <span style="color: #ff6b1a;">GO-</span><span style="color: #22c55e;">WATCH</span>
             </span>
           </span>
           <span class="text-[10px] sm:text-[11px] font-medium tracking-wide text-white/90 leading-tight mt-1 pl-1">
@@ -243,18 +138,15 @@
         </div>
       </button>
 
+      <!-- Live Search Bar -->
       <div class="order-3 sm:order-2 w-full sm:w-auto sm:flex-1 max-w-xl relative">
         <div class="relative flex items-center">
-          <svg class="w-4 h-4 text-white/75 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <circle cx="11" cy="11" r="7" />
-            <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
-          </svg>
           <input
             id="searchInput"
             type="search"
             autocomplete="off"
-            placeholder="Search videos, Shorts, creators, or music..."
-            class="w-full pl-10 pr-20 py-2 rounded-full bg-black/25 hover:bg-black/30 focus:bg-black/40 text-white placeholder-white/70 text-sm border border-white/20 focus:border-white/60 focus:outline-none transition"
+            placeholder="Search videos, Shorts, or channels..."
+            class="w-full pl-4 pr-20 py-2 rounded-full bg-black/25 hover:bg-black/30 focus:bg-black/40 text-white placeholder-white/70 text-sm border border-white/20 focus:border-white/60 focus:outline-none transition"
           />
           <button
             id="clearSearchBtn"
@@ -264,15 +156,11 @@
             Clear
           </button>
         </div>
-
-        <div
-          id="searchDropdown"
-          class="hidden absolute left-0 right-0 mt-2 rounded-2xl gw-elevated shadow-2xl overflow-hidden z-50 max-h-96 overflow-y-auto"
-        ></div>
       </div>
 
+      <!-- Right Controls -->
       <div class="order-2 sm:order-3 flex items-center gap-1.5 sm:gap-2">
-        <div class="flex items-center bg-black/20 rounded-full p-1 border border-white/15" role="group" aria-label="Theme switcher">
+        <div class="flex items-center bg-black/20 rounded-full p-1 border border-white/15">
           <button type="button" data-theme-option="dark" class="theme-quick-btn px-2.5 py-1 rounded-full text-xs font-semibold transition">Dark</button>
           <button type="button" data-theme-option="light" class="theme-quick-btn px-2.5 py-1 rounded-full text-xs font-semibold transition">Light</button>
           <button type="button" data-theme-option="purple" class="theme-quick-btn px-2.5 py-1 rounded-full text-xs font-semibold transition">Purple</button>
@@ -281,9 +169,8 @@
         <button
           id="openNotificationsBtn"
           type="button"
-          class="relative p-2.5 rounded-full bg-black/20 hover:bg-black/35 border border-white/15 text-white transition focus:outline-none focus:ring-2 focus:ring-white/60"
-          title="Unified Notifications"
-          aria-label="Unified Notifications"
+          class="relative p-2.5 rounded-full bg-black/20 hover:bg-black/35 border border-white/15 text-white transition"
+          title="Notifications"
         >
           <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2c0 .5-.2 1-.6 1.4L4 17h5m6 0a3 3 0 11-6 0h6z" />
@@ -297,34 +184,24 @@
         <button
           id="accountBadgeBtn"
           type="button"
-          class="flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-full bg-black/25 hover:bg-black/40 border border-white/20 text-white text-xs sm:text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-white/60"
+          class="flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-full bg-black/25 hover:bg-black/40 border border-white/20 text-white text-xs sm:text-sm font-medium transition"
         >
-          <span id="accountAvatarDot" class="w-6 h-6 rounded-full bg-gwOrange text-white font-bold text-xs flex items-center justify-center shadow-inner">G</span>
-          <span id="accountBadgeLabel" class="max-w-[95px] sm:max-w-[130px] truncate">Sign In</span>
+          <span id="accountAvatarDot" class="w-6 h-6 rounded-full bg-gwOrange text-white font-bold text-xs flex items-center justify-center">G</span>
+          <span id="accountBadgeLabel" class="max-w-[110px] truncate">Sign In</span>
         </button>
       </div>
     </div>
 
-    <nav class="border-t border-white/10 bg-black/15" aria-label="Primary navigation">
+    <!-- Navigation Tabs -->
+    <nav class="border-t border-white/10 bg-black/15">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 flex items-center justify-between gap-2 overflow-x-auto">
         <div class="flex items-center gap-1 sm:gap-2 py-1.5">
-          <button type="button" data-nav-screen="home" class="gw-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">
-            <span>Home</span>
-          </button>
-          <button type="button" data-nav-screen="shorts" class="gw-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">
-            <span>Shorts</span>
-          </button>
-          <button type="button" data-nav-screen="videos" class="gw-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">
-            <span>Videos</span>
-          </button>
-          <button type="button" data-nav-screen="library" class="gw-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">
-            <span>Library</span>
-          </button>
-          <button type="button" data-nav-screen="profile" class="gw-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">
-            <span>Profile &amp; Settings</span>
-          </button>
+          <button type="button" data-nav-screen="home" class="gw-nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">Home</button>
+          <button type="button" data-nav-screen="shorts" class="gw-nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">Shorts</button>
+          <button type="button" data-nav-screen="videos" class="gw-nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">Videos</button>
+          <button type="button" data-nav-screen="library" class="gw-nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">Library</button>
+          <button type="button" data-nav-screen="profile" class="gw-nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">Profile &amp; Settings</button>
         </div>
-
         <div class="hidden lg:flex items-center gap-2 text-xs text-white/85 py-1.5">
           <span>Startup screen:</span>
           <span id="startupBadgeText" class="px-2.5 py-0.5 rounded-full bg-white/15 font-semibold capitalize">Home</span>
@@ -333,147 +210,122 @@
     </nav>
   </header>
 
-  <main id="appMain" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-8"></main>
+  <!-- Main Content -->
+  <main id="appMain" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-6"></main>
 
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-3 sm:px-0"></div>
 
-  <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
-    <div class="gw-elevated w-full max-w-md rounded-3xl p-5 sm:p-6 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+  <!-- Sign-In Modal -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="gw-elevated w-full max-w-md rounded-3xl p-5 sm:p-6 shadow-2xl">
       <div class="flex items-center justify-between mb-4">
         <div>
-          <h2 id="authModalTitle" class="font-display text-xl font-bold gw-video-title">GoWatch Account</h2>
-          <p class="text-xs gw-muted">Sign in to sync history, likes, linked YouTube accounts &amp; alerts</p>
+          <h2 class="font-display text-xl font-bold gw-video-title">GoWatch Account</h2>
+          <p class="text-xs gw-muted">Sign in with your email address</p>
         </div>
-        <button id="closeAuthModalBtn" type="button" class="p-2 rounded-full gw-surface gw-surface-hover transition" aria-label="Close modal">✕</button>
+        <button id="closeAuthModalBtn" type="button" class="p-2 rounded-full gw-surface gw-surface-hover">✕</button>
       </div>
       <div id="authModalBody"></div>
     </div>
   </div>
 
-  <div id="notifModal" class="fixed inset-0 z-50 hidden items-center justify-end bg-black/65 backdrop-blur-xs" role="dialog" aria-modal="true" aria-label="Unified Notifications">
-    <div class="gw-elevated w-full max-w-md h-full p-5 sm:p-6 shadow-2xl flex flex-col justify-between overflow-hidden">
+  <!-- Notifications Drawer -->
+  <div id="notifModal" class="fixed inset-0 z-50 hidden items-center justify-end bg-black/65">
+    <div class="gw-elevated w-full max-w-md h-full p-5 sm:p-6 shadow-2xl flex flex-col justify-between">
       <div class="flex items-center justify-between pb-4 border-b border-[var(--gw-border)]">
-        <div>
-          <h2 class="font-display text-xl font-bold gw-video-title">Unified Notifications</h2>
-          <p class="text-xs gw-muted">New videos, Shorts &amp; linked YouTube account updates</p>
-        </div>
+        <h2 class="font-display text-xl font-bold gw-video-title">Notifications</h2>
         <div class="flex items-center gap-2">
-          <button id="markAllReadBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-gwPurpleBright/20 text-gwPurpleBright hover:bg-gwPurpleBright/30 transition">Mark all read</button>
-          <button id="closeNotifModalBtn" type="button" class="p-2 rounded-full gw-surface gw-surface-hover transition" aria-label="Close notifications">✕</button>
+          <button id="markAllReadBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-gwPurpleBright/20 text-gwPurpleBright">Mark all read</button>
+          <button id="closeNotifModalBtn" type="button" class="p-2 rounded-full gw-surface">✕</button>
         </div>
       </div>
       <div id="notifListContainer" class="flex-1 overflow-y-auto py-4 space-y-3"></div>
-      <div class="pt-3 border-t border-[var(--gw-border)] flex items-center justify-between text-xs gw-muted">
-        <span>Synced with linked YouTube feeds</span>
-        <button id="goToLinkedFromNotifBtn" type="button" class="font-semibold text-gwOrange hover:underline">Manage Linked Accounts →</button>
-      </div>
     </div>
   </div>
 
-  <footer class="border-t border-[var(--gw-border)] py-6 mt-10">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs gw-muted">
-      <div class="flex items-center gap-2.5 flex-wrap">
-        <span class="gw-logo-badge inline-flex items-center rounded-full px-2 py-0.5">
-          <img
-            src="gw logo.jpeg"
-            alt="GO-WATCH"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
-            class="h-4 w-auto select-none"
-          />
-          <span class="hidden font-display font-bold text-xs items-center select-none">
-            <span class="text-[#ff6b1a]">GO</span><span class="gw-logo-hyphen"><span></span><span></span></span><span class="text-[#22c55e]">WATCH</span>
-          </span>
-        </span>
-        <span>• One place. All your videos.</span>
-      </div>
-      <div>16:9 Videos &amp; 9:16 Looping Shorts • Dark, Light &amp; Purple Modes</div>
-    </div>
-  </footer>
-
   <script>
-    const STORAGE_KEY = 'gowatch_prototype_state_v1';
+    const STORAGE_KEY = 'gowatch_real_audio_v1';
 
-    const MEDIA_CATALOG = [
+    // Real YouTube Video IDs so every built-in card plays real video & audio
+    const DEFAULT_CATALOG = [
       {
-        id: 'vid-synth-studio',
+        id: 'jfKfPfyJRdk',
         type: 'video',
         aspect: '16:9',
-        title: 'Building a Tape-Loop Ambient Synth Rig in One Afternoon',
-        channel: 'Analog Signal Lab',
-        channelHandle: '@analogsignallab',
+        title: 'lofi hip hop radio - beats to relax/study to',
+        channel: 'Lofi Girl',
         category: 'Music',
         following: true,
         trending: true,
-        duration: '14:28',
-        durationSec: 868,
-        views: '184K views',
-        uploaded: '2 days ago',
-        accentFrom: '#7c3aed',
-        accentTo: '#ff6b1a',
-        badgeText: '16:9 • MUSIC & GEAR',
-        description: 'Walkthrough of splicing cassette tape loops, running warm pad chords through a stereo delay, and recording a live ambient session.',
-        chapters: ['0:00 Intro & Tape Loops', '3:40 Patching the Synth', '8:15 Stereo Delay Trick'],
+        duration: 'LIVE',
+        views: 'Music Stream',
+        uploaded: 'Live'
       },
       {
-        id: 'vid-web-craft',
+        id: 'LXb3EKWsInQ',
         type: 'video',
         aspect: '16:9',
-        title: 'Designing Calm, High-Contrast Video Interfaces That Feel Fast',
-        channel: 'Pixel & Frame',
-        channelHandle: '@pixelandframe',
+        title: 'COSTA RICA IN 4K 60fps HDR (Ultra HD)',
+        channel: 'Jacob + Katie Schwarz',
         category: 'Trending',
         following: true,
         trending: true,
-        duration: '11:05',
-        durationSec: 665,
-        views: '92K views',
-        uploaded: '4 days ago',
-        accentFrom: '#6d28d9',
-        accentTo: '#22c55e',
-        badgeText: '16:9 • DESIGN & UI',
-        description: 'How color hierarchy, crisp typography, and instant state transitions help viewers jump between long-form videos and Shorts.',
-        chapters: ['0:00 Why Layout Rhythm Matters', '2:55 Dark, Light & Purple Themes', '6:40 Thumbnails & Scannability'],
+        duration: '5:13',
+        views: 'Nature & 4K',
+        uploaded: 'Featured'
       },
       {
-        id: 'short-bassline-flip',
-        type: 'short',
-        aspect: '9:16',
-        title: '30-Second Funk Bassline Flip',
-        channel: 'Groove Mechanics',
-        channelHandle: '@groovemechanics',
+        id: 'aqz-KE-bpKQ',
+        type: 'video',
+        aspect: '16:9',
+        title: 'Big Buck Bunny 60fps 4K - Blender Open Movie',
+        channel: 'Blender',
+        category: 'Trending',
+        following: false,
+        trending: true,
+        duration: '10:34',
+        views: 'Animation',
+        uploaded: 'Featured'
+      },
+      {
+        id: 'fJ9rUzIMcZQ',
+        type: 'video',
+        aspect: '16:9',
+        title: 'Queen – Bohemian Rhapsody (Official Video)',
+        channel: 'Queen Official',
         category: 'Music',
         following: true,
         trending: true,
-        duration: '0:28',
-        durationSec: 28,
-        views: '412K views',
-        uploaded: '1 day ago',
-        accentFrom: '#ff6b1a',
-        accentTo: '#a855f7',
-        badgeText: '9:16 SHORT • LOOP',
-        description: 'Turning a plain four-bar chord loop into a bouncy syncopated groove in under thirty seconds.',
-        chapters: ['0:00 Dry Chord Loop', '0:11 Bassline Drops In'],
+        duration: '5:59',
+        views: 'Classic Rock',
+        uploaded: 'Featured'
       },
       {
-        id: 'short-shortcut-trick',
+        id: '9bZkp7q19f0',
+        type: 'video',
+        aspect: '16:9',
+        title: 'PSY - GANGNAM STYLE (Official)',
+        channel: 'officialpsy',
+        category: 'Music',
+        following: false,
+        trending: true,
+        duration: '4:12',
+        views: 'Pop Music',
+        uploaded: 'Featured'
+      },
+      {
+        id: 'jNQXAC9IVRw',
         type: 'short',
         aspect: '9:16',
-        title: 'Keyboard Shortcut That Saves Hours',
-        channel: 'Pixel & Frame',
-        channelHandle: '@pixelandframe',
+        title: 'Me at the zoo (First YouTube Video)',
+        channel: 'jawed',
         category: 'Trending',
         following: true,
         trending: true,
-        duration: '0:22',
-        durationSec: 22,
-        views: '305K views',
-        uploaded: '18 hours ago',
-        accentFrom: '#22c55e',
-        accentTo: '#6d28d9',
-        badgeText: '9:16 SHORT • LOOP',
-        description: 'Fast window tiling and instant search workflows for smooth browser multitasking.',
-        chapters: ['0:00 Before', '0:09 After'],
-      },
+        duration: '0:19',
+        views: 'Classic Short',
+        uploaded: 'Featured'
+      }
     ];
 
     const DEFAULT_STATE = {
@@ -482,68 +334,33 @@
       activeScreen: 'home',
       activeCategory: 'All',
       searchQuery: '',
-      activeMediaId: 'vid-synth-studio',
-      isPlaying: true,
-      isMuted: false,
-      loopShort: true,
-      progressPct: 24,
-      watchHistory: ['vid-synth-studio', 'short-bassline-flip'],
-      likedIds: ['vid-synth-studio'],
-      comments: {
-        'vid-synth-studio': [
-          { id: 'c1', author: 'Maya K.', time: '2h ago', text: 'That tape loop delay trick is super clean!' },
-        ],
-      },
+      activeMediaId: 'jfKfPfyJRdk',
+      catalog: DEFAULT_CATALOG,
+      watchHistory: ['jfKfPfyJRdk'],
+      likedIds: [],
       user: {
         signedIn: false,
         name: 'Guest Viewer',
-        email: '',
-        provider: null,
-      },
-      linkedAccounts: [
-        {
-          id: 'yt-main',
-          label: 'Main YouTube Account',
-          handle: '@mattware64',
-          connected: true,
-          lastSync: 'Just now',
-        },
-      ],
-      syncSettings: {
-        subscriptions: true,
-        newVideos: true,
-        newShorts: true,
-        favorites: true,
+        email: ''
       },
       notifications: [
         {
           id: 'n1',
-          kind: 'video',
-          source: 'Main YouTube • Analog Signal Lab',
-          title: 'New 16:9 Video: Building a Tape-Loop Ambient Synth Rig',
-          time: '12m ago',
-          targetId: 'vid-synth-studio',
-          read: false,
+          source: 'GoWatch Feed',
+          title: 'Lofi Girl — beats to relax/study to is ready with audio',
+          time: 'Now',
+          targetId: 'jfKfPfyJRdk',
+          read: false
         },
         {
           id: 'n2',
-          kind: 'short',
-          source: 'Shorts Feed • Groove Mechanics',
-          title: 'New Looping Short: 30-Second Funk Bassline Flip',
-          time: '38m ago',
-          targetId: 'short-bassline-flip',
-          read: false,
-        },
-        {
-          id: 'n3',
-          kind: 'account',
-          source: 'Linked YouTube Account',
-          title: 'Subscription feed synced with GoWatch',
-          time: '1h ago',
-          targetId: 'vid-web-craft',
-          read: true,
-        },
-      ],
+          source: 'GoWatch 4K',
+          title: 'Costa Rica in 4K 60fps HDR',
+          time: 'Today',
+          targetId: 'LXb3EKWsInQ',
+          read: false
+        }
+      ]
     };
 
     function loadState() {
@@ -554,8 +371,8 @@
         return {
           ...structuredClone(DEFAULT_STATE),
           ...parsed,
-          user: { ...structuredClone(DEFAULT_STATE.user), ...(parsed.user || {}) },
-          syncSettings: { ...structuredClone(DEFAULT_STATE.syncSettings), ...(parsed.syncSettings || {}) },
+          catalog: Array.isArray(parsed.catalog) && parsed.catalog.length > 0 ? parsed.catalog : structuredClone(DEFAULT_CATALOG),
+          user: { ...structuredClone(DEFAULT_STATE.user), ...(parsed.user || {}) }
         };
       } catch (e) {
         return structuredClone(DEFAULT_STATE);
@@ -571,13 +388,31 @@
       } catch (e) {}
     }
 
-    function showToast(message) {
-      const container = document.getElementById('toastContainer');
-      const toast = document.createElement('div');
-      toast.className = 'gw-elevated px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-medium shadow-xl pointer-events-auto';
-      toast.textContent = message;
-      container.appendChild(toast);
-      setTimeout(() => toast.remove(), 2800);
+    function showToast(msg) {
+      const box = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'gw-elevated px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-medium shadow-xl pointer-events-auto';
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    }
+
+    function extractYouTubeId(input) {
+      const clean = input.trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(clean)) return { id: clean, isShort: false };
+      try {
+        const url = new URL(clean);
+        if (url.pathname.startsWith('/shorts/')) {
+          return { id: url.pathname.split('/shorts/')[1].split('/')[0], isShort: true };
+        }
+        if (url.hostname.includes('youtu.be')) {
+          return { id: url.pathname.slice(1).split('/')[0], isShort: false };
+        }
+        if (url.searchParams.get('v')) {
+          return { id: url.searchParams.get('v'), isShort: false };
+        }
+      } catch (e) {}
+      return null;
     }
 
     function applyTheme() {
@@ -593,7 +428,7 @@
       const label = document.getElementById('accountBadgeLabel');
       if (state.user.signedIn) {
         dot.textContent = (state.user.name || 'U')[0].toUpperCase();
-        label.textContent = state.user.name || state.user.email;
+        label.textContent = state.user.name;
       } else {
         dot.textContent = 'G';
         label.textContent = 'Sign In';
@@ -606,7 +441,7 @@
 
     function getFilteredMedia() {
       const q = state.searchQuery.trim().toLowerCase();
-      return MEDIA_CATALOG.filter((item) => {
+      return state.catalog.filter((item) => {
         if (state.activeScreen === 'shorts' && item.type !== 'short') return false;
         if (state.activeScreen === 'videos' && item.type !== 'video') return false;
         if (state.activeScreen === 'home' && state.activeCategory !== 'All') {
@@ -615,57 +450,95 @@
           if (state.activeCategory === 'Music' && item.category !== 'Music') return false;
         }
         if (!q) return true;
-        return (
-          item.title.toLowerCase().includes(q) ||
-          item.channel.toLowerCase().includes(q) ||
-          item.category.toLowerCase().includes(q)
-        );
+        return item.title.toLowerCase().includes(q) || item.channel.toLowerCase().includes(q);
       });
     }
 
     function openWatch(mediaId) {
-      const item = MEDIA_CATALOG.find((m) => m.id === mediaId) || MEDIA_CATALOG[0];
+      const item = state.catalog.find((m) => m.id === mediaId) || state.catalog[0];
+      if (!item) return;
       state.activeMediaId = item.id;
       state.activeScreen = 'watch';
-      state.isPlaying = true;
-      state.progressPct = 15;
       if (!state.watchHistory.includes(item.id)) {
         state.watchHistory.unshift(item.id);
       }
       saveState();
       render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function deleteCard(mediaId) {
+      state.catalog = state.catalog.filter((m) => m.id !== mediaId);
+      state.watchHistory = state.watchHistory.filter((id) => id !== mediaId);
+      state.likedIds = state.likedIds.filter((id) => id !== mediaId);
+      if (state.activeMediaId === mediaId && state.activeScreen === 'watch') {
+        state.activeScreen = 'home';
+      }
+      saveState();
+      render();
+      showToast('Video removed from feed');
     }
 
     function renderMediaCard(item) {
       const isShort = item.type === 'short';
       const liked = state.likedIds.includes(item.id);
+      const thumbUrl = `https://i.ytimg.com/vi/${item.id}/hqdefault.jpg`;
       return `
         <article class="gw-surface gw-surface-hover rounded-2xl overflow-hidden flex flex-col justify-between shadow-sm">
-          <div
-            data-watch-id="${item.id}"
-            style="background: linear-gradient(135deg, ${item.accentFrom}, ${item.accentTo});"
-            class="${isShort ? 'aspect-[9/14]' : 'aspect-video'} p-4 flex flex-col justify-between cursor-pointer text-white relative"
-          >
-            <div class="flex items-center justify-between gap-2 text-[11px] font-bold">
-              <span class="px-2.5 py-1 rounded-full bg-black/40 backdrop-blur-xs">${item.badgeText}</span>
-              <span class="px-2 py-0.5 rounded-full bg-black/45">${item.duration}</span>
+          <div data-watch-id="${item.id}" class="cursor-pointer">
+            <div class="relative ${isShort ? 'aspect-[9/14]' : 'aspect-video'} bg-black overflow-hidden">
+              <img src="${thumbUrl}" alt="${item.title}" class="w-full h-full object-cover" />
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white ${isShort ? 'bg-gwOrange' : 'bg-black/75'}">
+                ${isShort ? '9:16 SHORT' : '16:9 VIDEO'}
+              </span>
+              <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md text-[11px] font-bold text-white bg-black/80">
+                ${item.duration || 'PLAY'}
+              </span>
             </div>
-            <div>
-              <div class="text-xs font-semibold opacity-90">${item.channel}</div>
-              <div class="font-display font-bold text-base leading-snug mt-0.5">${item.title}</div>
+            <div class="p-3.5 pb-2">
+              <h3 class="font-display font-bold text-sm sm:text-base leading-snug gw-video-title line-clamp-2">${item.title}</h3>
+              <p class="text-xs gw-muted mt-1">${item.channel} • ${item.views}</p>
             </div>
           </div>
-          <div class="p-3.5 flex items-center justify-between gap-2 text-xs">
-            <span class="gw-muted truncate">${item.views} • ${item.uploaded}</span>
+
+          <div class="px-3.5 pb-3.5 pt-1 flex items-center justify-between gap-2 text-xs">
             <button
               type="button"
               data-like-id="${item.id}"
-              class="px-2.5 py-1 rounded-full font-semibold transition ${liked ? 'bg-gwOrange text-white' : 'gw-elevated gw-video-title'}"
+              class="px-3 py-1.5 rounded-full font-semibold transition ${liked ? 'bg-gwOrange text-white' : 'gw-elevated gw-video-title'}"
             >
               ${liked ? 'Liked' : 'Like'}
             </button>
+            <button
+              type="button"
+              data-delete-id="${item.id}"
+              class="px-3 py-1.5 rounded-full font-semibold bg-red-600/20 text-red-300 hover:bg-red-600 hover:text-white border border-red-500/40 transition"
+            >
+              Delete
+            </button>
           </div>
         </article>
+      `;
+    }
+
+    function renderPasteBar() {
+      return `
+        <section class="gw-surface rounded-2xl p-3.5 sm:p-4">
+          <form id="pasteLinkForm" class="flex flex-wrap items-center gap-2.5">
+            <input
+              id="pasteLinkInput"
+              type="text"
+              placeholder="Paste any YouTube video or YouTube Shorts link to watch with sound..."
+              class="flex-1 min-w-[220px] px-4 py-2.5 rounded-xl gw-elevated text-sm focus:outline-none"
+            />
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-gwOrange text-white text-sm font-semibold hover:opacity-95 transition">
+              Play with Sound
+            </button>
+            <button type="button" id="pasteAsShortBtn" class="px-4 py-2.5 rounded-xl gw-elevated text-sm font-semibold hover:opacity-90 transition">
+              Play as 9:16 Short
+            </button>
+          </form>
+        </section>
       `;
     }
 
@@ -674,68 +547,71 @@
       document.querySelectorAll('.gw-nav-btn').forEach((btn) => {
         const active = btn.getAttribute('data-nav-screen') === state.activeScreen;
         btn.className = active
-          ? 'gw-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap bg-white text-gwPurple shadow'
-          : 'gw-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap text-white/85 hover:bg-white/10';
+          ? 'gw-nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap bg-white text-gwPurple shadow'
+          : 'gw-nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap text-white/85 hover:bg-white/10';
       });
 
       const main = document.getElementById('appMain');
       const items = getFilteredMedia();
 
       if (state.activeScreen === 'watch') {
-        const current = MEDIA_CATALOG.find((m) => m.id === state.activeMediaId) || MEDIA_CATALOG[0];
+        const current = state.catalog.find((m) => m.id === state.activeMediaId) || state.catalog[0];
+        if (!current) {
+          state.activeScreen = 'home';
+          render();
+          return;
+        }
         const isShort = current.type === 'short';
-        const itemComments = state.comments[current.id] || [];
+        const ytWatchUrl = isShort
+          ? `https://www.youtube.com/shorts/${current.id}`
+          : `https://www.youtube.com/watch?v=${current.id}`;
+        const embedUrl = `https://www.youtube.com/embed/${current.id}?autoplay=1&mute=0&playsinline=1&rel=0`;
+
         main.innerHTML = `
+          ${renderPasteBar()}
           <div class="space-y-5">
-            <button type="button" id="backFromWatchBtn" class="px-4 py-2 rounded-full gw-surface gw-surface-hover text-xs font-semibold">← Back to feed</button>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button type="button" id="backFromWatchBtn" class="px-4 py-2 rounded-full gw-surface gw-surface-hover text-xs font-semibold">← Back to feed</button>
+              <a href="${ytWatchUrl}" target="_blank" rel="noopener" class="px-4 py-2 rounded-full gw-surface gw-surface-hover text-xs font-semibold text-gwOrange">Open on YouTube ↗</a>
+            </div>
+
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
               <div class="lg:col-span-2 space-y-4">
-                <div class="${isShort ? 'max-w-sm mx-auto aspect-[9/16]' : 'aspect-video'} rounded-3xl overflow-hidden shadow-xl flex flex-col justify-between p-6 text-white" style="background: linear-gradient(135deg, ${current.accentFrom}, ${current.accentTo});">
-                  <div class="flex items-center justify-between text-xs font-bold">
-                    <span class="px-3 py-1 rounded-full bg-black/40">${current.badgeText}</span>
-                    <span class="px-3 py-1 rounded-full bg-black/40">${current.aspect}</span>
-                  </div>
-                  <div class="bg-black/45 backdrop-blur-xs rounded-2xl p-4 space-y-3">
-                    <div class="flex items-center justify-between">
-                      <span class="font-display font-bold text-lg">${current.title}</span>
-                    </div>
-                    <div class="w-full h-2 rounded-full bg-white/20 overflow-hidden">
-                      <div class="h-full bg-gwOrange" style="width: ${state.progressPct}%"></div>
-                    </div>
-                    <div class="flex items-center justify-between text-xs">
-                      <button type="button" id="togglePlayBtn" class="px-3.5 py-1.5 rounded-full bg-white text-black font-bold">${state.isPlaying ? 'Pause' : 'Play'}</button>
-                      <span class="gw-muted">${current.channel} • ${current.duration}</span>
-                    </div>
-                  </div>
+                <div class="${isShort ? 'max-w-sm mx-auto aspect-[9/16]' : 'aspect-video'} w-full rounded-3xl overflow-hidden bg-black shadow-2xl border border-[var(--gw-border)]">
+                  <iframe
+                    src="${embedUrl}"
+                    title="${current.title}"
+                    class="w-full h-full border-0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen
+                  ></iframe>
                 </div>
-                <div class="gw-surface rounded-2xl p-4 space-y-2">
-                  <h1 class="font-display text-xl font-bold gw-video-title">${current.title}</h1>
-                  <p class="text-xs gw-muted">${current.channel} (${current.channelHandle}) • ${current.views} • ${current.uploaded}</p>
-                  <p class="text-sm leading-relaxed pt-1">${current.description}</p>
-                </div>
-                <div class="gw-surface rounded-2xl p-4 space-y-3">
-                  <h2 class="font-display font-bold text-base gw-video-title">Notes (${itemComments.length})</h2>
-                  <form id="commentForm" class="flex gap-2">
-                    <input id="commentInput" type="text" placeholder="Add a note about this video..." class="flex-1 px-3.5 py-2 rounded-xl gw-elevated text-sm focus:outline-none" />
-                    <button type="submit" class="px-4 py-2 rounded-xl bg-gwPurpleBright text-white text-sm font-semibold">Post</button>
-                  </form>
-                  <div class="space-y-2">
-                    ${itemComments.map((c) => `
-                      <div class="p-3 rounded-xl gw-elevated text-xs">
-                        <div class="font-semibold">${c.author} <span class="gw-muted font-normal">• ${c.time}</span></div>
-                        <div class="mt-1">${c.text}</div>
-                      </div>
-                    `).join('')}
+
+                <div class="gw-surface rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h1 class="font-display text-lg sm:text-xl font-bold gw-video-title">${current.title}</h1>
+                    <p class="text-xs gw-muted mt-0.5">${current.channel} • ${current.aspect} • Unmuted playback (mute=0)</p>
                   </div>
+                  <button
+                    type="button"
+                    data-delete-id="${current.id}"
+                    class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-red-600/20 text-red-300 hover:bg-red-600 hover:text-white border border-red-500/40 transition"
+                  >
+                    Delete Video
+                  </button>
                 </div>
               </div>
+
               <div class="space-y-3">
                 <h2 class="font-display font-bold text-base gw-video-title">Up Next</h2>
-                ${MEDIA_CATALOG.filter((m) => m.id !== current.id).map((next) => `
-                  <div data-watch-id="${next.id}" class="gw-surface gw-surface-hover rounded-2xl p-3 cursor-pointer">
-                    <div class="text-[11px] font-bold text-gwOrange">${next.aspect} • ${next.duration}</div>
-                    <div class="font-semibold text-sm gw-video-title mt-0.5">${next.title}</div>
-                    <div class="text-xs gw-muted mt-0.5">${next.channel}</div>
+                ${state.catalog.filter((m) => m.id !== current.id).map((next) => `
+                  <div data-watch-id="${next.id}" class="gw-surface gw-surface-hover rounded-2xl p-3 cursor-pointer flex gap-3 items-center">
+                    <img src="https://i.ytimg.com/vi/${next.id}/default.jpg" alt="" class="w-20 h-14 object-cover rounded-lg bg-black shrink-0" />
+                    <div class="min-w-0">
+                      <div class="text-[11px] font-bold text-gwOrange">${next.aspect}</div>
+                      <div class="font-semibold text-sm gw-video-title truncate">${next.title}</div>
+                      <div class="text-xs gw-muted truncate">${next.channel}</div>
+                    </div>
                   </div>
                 `).join('')}
               </div>
@@ -748,7 +624,7 @@
             <div class="gw-surface rounded-3xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
               <div>
                 <h1 class="font-display text-2xl font-bold gw-video-title">Profile &amp; Settings</h1>
-                <p class="text-sm gw-muted">${state.user.signedIn ? `Signed in as ${state.user.name} (${state.user.email})` : 'Browsing as Guest — sign in to personalize your account'}</p>
+                <p class="text-sm gw-muted">${state.user.signedIn ? `Signed in as ${state.user.name} (${state.user.email})` : 'Browsing as Guest — sign in with your email'}</p>
               </div>
               <button type="button" id="openAuthFromProfileBtn" class="px-4 py-2 rounded-xl bg-gwOrange text-white text-sm font-semibold">
                 ${state.user.signedIn ? 'Account Settings' : 'Sign In'}
@@ -774,6 +650,14 @@
                 </div>
               </div>
             </div>
+
+            <div class="gw-surface rounded-3xl p-5 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="font-display font-bold text-base gw-video-title">Restore Default Built-In Videos</h2>
+                <p class="text-xs gw-muted">Bring back any built-in demo videos you deleted</p>
+              </div>
+              <button type="button" id="restoreCatalogBtn" class="px-4 py-2 rounded-xl gw-elevated text-xs font-semibold">Restore Videos</button>
+            </div>
           </div>
         `;
       } else {
@@ -781,18 +665,19 @@
           home: 'Home Feed',
           shorts: 'Shorts (9:16)',
           videos: 'Videos (16:9)',
-          library: 'Your Library',
+          library: 'Your Library'
         };
         const listToShow = state.activeScreen === 'library'
-          ? MEDIA_CATALOG.filter((m) => state.watchHistory.includes(m.id) || state.likedIds.includes(m.id))
+          ? state.catalog.filter((m) => state.watchHistory.includes(m.id) || state.likedIds.includes(m.id))
           : items;
 
         main.innerHTML = `
-          <div class="space-y-6">
+          ${renderPasteBar()}
+          <div class="space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h1 class="font-display text-2xl sm:text-3xl font-bold gw-video-title">${headingMap[state.activeScreen] || 'GoWatch'}</h1>
-                <p class="text-xs sm:text-sm gw-muted">One place for 16:9 videos and 9:16 Shorts</p>
+                <p class="text-xs sm:text-sm gw-muted">Click any video or Short to play with sound</p>
               </div>
               ${state.activeScreen === 'home' ? `
                 <div class="flex items-center gap-2 flex-wrap">
@@ -808,7 +693,7 @@
             </div>
 
             ${listToShow.length === 0
-              ? `<div class="gw-surface rounded-3xl p-8 text-center text-sm gw-muted">No matching items found. Try clearing your search or switching tabs.</div>`
+              ? `<div class="gw-surface rounded-3xl p-8 text-center text-sm gw-muted">No videos in this view yet. Paste a YouTube link above to play!</div>`
               : `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">${listToShow.map(renderMediaCard).join('')}</div>`
             }
           </div>
@@ -816,6 +701,35 @@
       }
 
       bindDynamicEvents();
+    }
+
+    function handlePasteSubmit(forceShort) {
+      const input = document.getElementById('pasteLinkInput');
+      if (!input) return;
+      const parsed = extractYouTubeId(input.value);
+      if (!parsed || !parsed.id) {
+        showToast('Paste a valid YouTube video or Shorts link');
+        return;
+      }
+      const isShort = Boolean(forceShort) || parsed.isShort;
+      const existing = state.catalog.find((m) => m.id === parsed.id);
+      if (!existing) {
+        state.catalog.unshift({
+          id: parsed.id,
+          type: isShort ? 'short' : 'video',
+          aspect: isShort ? '9:16' : '16:9',
+          title: isShort ? `YouTube Short (${parsed.id})` : `YouTube Video (${parsed.id})`,
+          channel: 'YouTube',
+          category: 'Trending',
+          following: true,
+          trending: true,
+          duration: isShort ? 'SHORT' : 'VIDEO',
+          views: 'Pasted Link',
+          uploaded: 'Just now'
+        });
+      }
+      input.value = '';
+      openWatch(parsed.id);
     }
 
     function openAuthModal() {
@@ -831,7 +745,7 @@
           </div>
         `;
         document.getElementById('signOutBtn').addEventListener('click', () => {
-          state.user = { signedIn: false, name: 'Guest Viewer', email: '', provider: null };
+          state.user = { signedIn: false, name: 'Guest Viewer', email: '' };
           saveState();
           closeAuthModal();
           render();
@@ -849,7 +763,7 @@
           e.preventDefault();
           const email = document.getElementById('signInEmail').value.trim();
           const name = document.getElementById('signInName').value.trim() || email.split('@')[0];
-          state.user = { signedIn: true, name, email, provider: 'Email' };
+          state.user = { signedIn: true, name, email };
           saveState();
           closeAuthModal();
           render();
@@ -898,8 +812,27 @@
     }
 
     function bindDynamicEvents() {
+      const pasteForm = document.getElementById('pasteLinkForm');
+      if (pasteForm) {
+        pasteForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          handlePasteSubmit(false);
+        });
+      }
+      const pasteShortBtn = document.getElementById('pasteAsShortBtn');
+      if (pasteShortBtn) {
+        pasteShortBtn.addEventListener('click', () => handlePasteSubmit(true));
+      }
+
       document.querySelectorAll('[data-watch-id]').forEach((el) => {
         el.addEventListener('click', () => openWatch(el.getAttribute('data-watch-id')));
+      });
+
+      document.querySelectorAll('[data-delete-id]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          deleteCard(btn.getAttribute('data-delete-id'));
+        });
       });
 
       document.querySelectorAll('[data-like-id]').forEach((btn) => {
@@ -950,33 +883,13 @@
         });
       }
 
-      const playBtn = document.getElementById('togglePlayBtn');
-      if (playBtn) {
-        playBtn.addEventListener('click', () => {
-          state.isPlaying = !state.isPlaying;
+      const restoreBtn = document.getElementById('restoreCatalogBtn');
+      if (restoreBtn) {
+        restoreBtn.addEventListener('click', () => {
+          state.catalog = structuredClone(DEFAULT_CATALOG);
           saveState();
           render();
-        });
-      }
-
-      const commentForm = document.getElementById('commentForm');
-      if (commentForm) {
-        commentForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const input = document.getElementById('commentInput');
-          const text = input.value.trim();
-          if (!text) return;
-          const id = state.activeMediaId;
-          state.comments[id] = state.comments[id] || [];
-          state.comments[id].unshift({
-            id: 'c-' + Date.now(),
-            author: state.user.signedIn ? state.user.name : 'Guest Viewer',
-            time: 'Just now',
-            text,
-          });
-          input.value = '';
-          saveState();
-          render();
+          showToast('Built-in videos restored');
         });
       }
 
@@ -1006,38 +919,4 @@
       });
     });
 
-    const searchInput = document.getElementById('searchInput');
-    const clearSearchBtn = document.getElementById('clearSearchBtn');
-    searchInput.addEventListener('input', () => {
-      state.searchQuery = searchInput.value;
-      clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
-      render();
-    });
-    clearSearchBtn.addEventListener('click', () => {
-      searchInput.value = '';
-      state.searchQuery = '';
-      clearSearchBtn.classList.add('hidden');
-      render();
-    });
-
-    document.getElementById('accountBadgeBtn').addEventListener('click', openAuthModal);
-    document.getElementById('closeAuthModalBtn').addEventListener('click', closeAuthModal);
-    document.getElementById('openNotificationsBtn').addEventListener('click', openNotifModal);
-    document.getElementById('closeNotifModalBtn').addEventListener('click', closeNotifModal);
-    document.getElementById('markAllReadBtn').addEventListener('click', () => {
-      state.notifications.forEach((n) => (n.read = true));
-      saveState();
-      openNotifModal();
-      applyTheme();
-    });
-    document.getElementById('goToLinkedFromNotifBtn').addEventListener('click', () => {
-      closeNotifModal();
-      state.activeScreen = 'profile';
-      saveState();
-      render();
-    });
-
-    render();
-  </script>
-</body>
-</html>
+    const searchInput = document.get
